@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Suggested end-to-end test case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "sequence",
+    "status",
+    "requirement-refs",
+    "acceptance-criteria-refs",
+    "initial-state",
+    "execution",
+    "expected-output"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        null,
+        "approved",
+        "rejected"
+      ],
+      "default": null
+    },
+    "requirement-refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "acceptance-criteria-refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "initial-state": {
+      "$ref": "#/$defs/project-specific-object"
+    },
+    "execution": {
+      "$ref": "#/$defs/project-specific-object"
+    },
+    "expected-output": {
+      "$ref": "#/$defs/project-specific-object"
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cleanup": {
+      "$ref": "#/$defs/project-specific-object"
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "$defs": {
+    "project-specific-object": {
+      "type": "object",
+      "required": [
+        "schema-ref"
+      ],
+      "properties": {
+        "schema-ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

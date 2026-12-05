@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Structured implementation plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "name",
+    "objective",
+    "requirements",
+    "acceptance-criteria",
+    "scope",
+    "open-questions",
+    "test-cases",
+    "validation"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
+    "acceptance-criteria": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/reviewable-scope-item"
+      }
+    },
+    "open-questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/open-question"
+      }
+    },
+    "test-cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "test-case.schema.json"
+      }
+    },
+    "validation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/validation-command"
+      }
+    }
+  },
+  "$defs": {
+    "reviewable-scope-item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "reason",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            null,
+            "approved",
+            "rejected"
+          ],
+          "default": null
+        }
+      }
+    },
+    "open-question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "status"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "open",
+            "resolved"
+          ]
+        }
+      }
+    },
+    "validation-command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "executable",
+        "arguments"
+      ],
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "executable": {
+          "type": "string",
+          "minLength": 1
+        },
+        "arguments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "working-directory": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "timeout-ms": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

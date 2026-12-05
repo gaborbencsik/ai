@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ plan.name }}</title>
+  <style>
+    :root { color-scheme: light dark; font-family: ui-sans-serif, system-ui, sans-serif; line-height: 1.5; }
+    body { margin: 0; background: #f4f6f8; color: #17202a; }
+    main { box-sizing: border-box; max-width: 72rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+    header, section { background: #fff; border: 1px solid #d8dee4; border-radius: .75rem; margin: 0 0 1rem; padding: 1rem 1.25rem; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { margin: 0 0 .5rem; }
+    h2 { border-bottom: 1px solid #d8dee4; padding-bottom: .4rem; }
+    h3 { margin-bottom: .35rem; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { background: #eef1f4; border-radius: .25rem; padding: .1rem .3rem; }
+    pre { background: #111827; color: #f9fafb; border-radius: .5rem; overflow: auto; padding: .85rem; white-space: pre-wrap; }
+    .meta { color: #53606d; }
+    .badge { border: 1px solid #9ba7b3; border-radius: 999px; display: inline-block; font-size: .8rem; padding: .1rem .55rem; }
+    .card { border-left: .25rem solid #667eea; margin: 1rem 0; padding: .1rem 0 .1rem 1rem; }
+    .refs { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    dt { font-weight: 700; }
+    dd { margin: 0 0 .65rem; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0f172a; color: #e5e7eb; }
+      header, section { background: #111827; border-color: #374151; }
+      h2 { border-color: #374151; }
+      code { background: #253047; }
+      .meta { color: #aab4c0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>{{ plan.name }}</h1>
+    <p>{{ plan.objective }}</p>
+    <p class="meta">Canonical source: JSON · Schema: <code>{{ plan['$schema'] }}</code></p>
+  </header>
+
+  <section id="requirements">
+    <h2>Requirements</h2>
+    <ul>{% for requirement in plan.requirements %}<li><code>{{ requirement }}</code></li>{% endfor %}</ul>
+  </section>
+
+  <section id="acceptance-criteria">
+    <h2>Acceptance criteria</h2>
+    <ol>{% for criterion in plan['acceptance-criteria'] %}<li>{{ criterion }}</li>{% endfor %}</ol>
+  </section>
+
+  <section id="scope">
+    <h2>Scope</h2>
+    {% for item in plan.scope %}
+    <article class="card">
+      <h3>{{ item.description }}</h3>
+      <p>{{ item.reason }}</p>
+      <span class="badge">{{ item.status if item.status is not none else 'awaiting human review' }}</span>
+    </article>
+    {% endfor %}
+  </section>
+
+  <section id="open-questions">
+    <h2>Open questions</h2>
+    {% if plan['open-questions'] %}
+    <ul>{% for question in plan['open-questions'] %}<li><span class="badge">{{ question.status }}</span> {{ question.description }}</li>{% endfor %}</ul>
+    {% else %}<p class="meta">No open questions.</p>{% endif %}
+  </section>
+
+  <section id="test-cases">
+    <h2>Suggested test cases</h2>
+    {% for test_case in plan['test-cases'] | sort(attribute='sequence') %}
+    <article class="card" id="{{ test_case.id }}">
+      <h3>{{ test_case.sequence }}. {{ test_case.name }}</h3>
+      <p><code>{{ test_case.id }}</code> <span class="badge">{{ test_case.status if test_case.status is not none else 'awaiting human review' }}</span></p>
+      {% if test_case.rationale is defined %}<p>{{ test_case.rationale }}</p>{% endif %}
+      <div class="refs">
+        <div><strong>Requirements</strong><ul>{% for ref in test_case['requirement-refs'] %}<li><code>{{ ref }}</code></li>{% endfor %}</ul></div>
+        <div><strong>Acceptance criteria</strong><ul>{% for ref in test_case['acceptance-criteria-refs'] %}<li>{{ ref }}</li>{% endfor %}</ul></div>
+      </div>
+      <details><summary>Initial state</summary><pre>{{ test_case['initial-state'] | tojson(indent=2) }}</pre></details>
+      <details><summary>Execution</summary><pre>{{ test_case.execution | tojson(indent=2) }}</pre></details>
+      <details><summary>Expected output</summary><pre>{{ test_case['expected-output'] | tojson(indent=2) }}</pre></details>
+      {% if test_case.cleanup is defined %}<details><summary>Cleanup</summary><pre>{{ test_case.cleanup | tojson(indent=2) }}</pre></details>{% endif %}
+      {% if test_case.tags is defined %}<p class="meta">Tags: {{ test_case.tags | join(', ') }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+
+  <section id="validation">
+    <h2>Validation</h2>
+    {% for command in plan.validation %}
+    <article class="card">
+      <h3>{{ command.description }}</h3>
+      <dl>
+        <dt>Executable</dt><dd><code>{{ command.executable }}</code></dd>
+        <dt>Arguments</dt><dd><pre>{{ command.arguments | tojson(indent=2) }}</pre></dd>
+        {% if command['working-directory'] is defined %}<dt>Working directory</dt><dd><code>{{ command['working-directory'] }}</code></dd>{% endif %}
+        {% if command.environment is defined %}<dt>Environment</dt><dd><pre>{{ command.environment | tojson(indent=2) }}</pre></dd>{% endif %}
+        {% if command['timeout-ms'] is defined %}<dt>Timeout</dt><dd>{{ command['timeout-ms'] }} ms</dd>{% endif %}
+      </dl>
+    </article>
+    {% endfor %}
+  </section>
+</main>
+</body>
+</html>
