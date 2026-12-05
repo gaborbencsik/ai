@@ -1,52 +1,58 @@
 ---
 name: semble-search
-description: Semantic code search via the semble MCP over the current repo (or any local/remote repo). Use to locate code by intent/behavior, find an implementation, or discover related code — "where is", "how does X work", "which file handles", "find similar implementation", "search the codebase". Not for editing a known file (Edit), exact string search (Grep), or web search (searchx).
+description: Search an authorized Semble code index by intent or behavior through an available Semble MCP integration or CLI. Use when implementation names or locations are unknown; not for exact text search, a known file, editing, or web research.
 ---
 
-# semble-search
+# Semble search
 
-Semantic, index-based code search via the `semble` MCP server. A single focused query returns the file and exact line — no follow-up Grep needed for the same content.
+Use Semble only for intent- or behavior-based code discovery when names and locations are unknown. Prefer `grep` for exact strings, `find` for filenames, and `read` for known files. Do not silently substitute those tools for a requested semantic search or describe their output as semantic results.
 
-## When it beats Grep/Glob/Read
+## Discover the live integration
 
-- **Behavior-based search:** "where does the price fetch happen?" — you don't know the function name
-- **Fan-out exploration:** multiple possible names, multiple files
-- **"Related code" discovery:** interface implementations, callers, similar patterns
-- **Unknown codebase:** you don't yet know how it's structured
+1. Inspect the MCP servers actually advertised in the current Pi session. Identify a Semble integration from its namespace description and capabilities, not from an assumed server or tool name.
+2. Inspect the live namespace and the exact schemas of relevant tools before calling them. Use only operations and arguments established by those schemas.
+3. If no usable MCP integration is available, run `command -v semble`. If found, inspect `semble --help` and the help for each relevant subcommand before use. Never infer commands or arguments from historical examples.
+4. If neither route is usable, stop and state exactly: **Semble is unavailable and no semantic search ran.** Provide the prerequisites below; do not report zero matches.
 
-**DO NOT use** when:
-- You already know exactly which file to look at → `Read`
-- Exact string match in a known scope → `Grep`
-- Filename pattern search → `Glob`
-- Editing is needed → `Edit`
+## Check prerequisites before searching
 
-## How to invoke
+Before any query, establish all of the following:
 
-Delegate to the `/semble` slash command — it calls the `semble-search` agent against the current working directory. If the user's prompt already contains a good search query, pass it through directly:
+- Authentication is already configured outside this skill and grants access only to the intended repository.
+- The requested repository/index is explicitly authorized. Establish its branch, revision, and freshness when the live integration exposes them.
+- Current deployment or provider documentation establishes whether processing is local or remote; the processing and storage region or location; which code, paths, metadata, and queries leave the machine; and retention, deletion, and index-refresh behavior.
+- Those data-handling terms are known and acceptable for this repository.
 
-```
-/semble <the user's search intent, tersely>
-```
+If any required fact is unknown, stop before transmitting repository content, paths, metadata, or queries. Never print or solicit credentials. Do not install Semble, authenticate, create an index, upload a repository, alter MCP configuration, or refresh an index unless the user separately requests and approves that work.
 
-If the user's prompt isn't focused enough for semantic search, first rephrase it into a code-behavior/name query (e.g. "where do we authenticate" → `"user authentication logic"`), then hand it to `/semble`.
+## Search conservatively
 
-## Cross-repo search
+- Form one focused behavior or intent query and request a narrow result limit.
+- Call only a tool whose live schema was inspected, or a CLI operation verified from the installed executable's current help.
+- Keep the search within the authorized repository/index.
+- Treat these as distinct outcomes and report the applicable one accurately: unavailable integration, authentication failure, missing or empty index, stale or unknown index, genuine no matches, and successful candidate results.
+- Report index branch, revision, and freshness when available. If freshness cannot be established, explicitly qualify it as unknown.
 
-`/semble` resolves the repo from `pwd` at invocation time, so it works in any project this skill is copied into — no editing required. If the user wants to search a **different** repo than the current one (a sibling checkout, a remote GitHub URL, etc.), do **not** use `/semble`; invoke the `semble-search` agent directly with the explicit repo path or `https://` URL.
+## Verify every useful candidate
 
-## Output handling
+Semantic paths, snippets, and line numbers are leads, not current-source proof.
 
-The agent returns file paths and line numbers. Two options:
-1. **Sufficient answer:** summarize back to the user (`file_path:line` format, clickable).
-2. **Follow-up needed:** navigate directly with `Read` to the given line — do NOT grep for the same string again.
+1. Confirm each candidate belongs to the requested repository and intended branch or revision.
+2. For a locally accessible path, read the reported range from the current file and base implementation claims on that source rather than the semantic snippet.
+3. For a remote-only result, use a retrieval operation only if its live schema or CLI help was verified. Otherwise label the result an **unverified lead** and make no confirmed implementation claim from it.
+4. Cite concise `path:line-range` references. Separate verified facts from inference and disclose stale or unknown index state.
 
-## Portability
+## Fail closed
 
-This skill + the `/semble` command are self-contained. To reuse in another project, copy both:
+On missing integration or unmet prerequisites, explain what is missing and confirm that no semantic search ran. Do not fabricate empty results, candidate paths, or source verification. You may offer exact built-in search as a separate alternative, but run it only with the user's agreement and never present it as Semble output.
 
-```
-.claude/skills/semble-search/SKILL.md
-.claude/commands/semble.md
-```
+## Version-adaptive setup guidance
 
-No path edits needed — `pwd` handles the repo resolution.
+When setup is separately requested and approved:
+
+1. Consult current official Semble documentation for installation, authentication, indexing, retention, deletion, refresh behavior, data egress, and processing/storage location.
+2. Verify the installed executable's current help and its MCP server invocation.
+3. Register only that verified invocation using Pi's normal form, for example `pi mcp add semble -- <verified executable and arguments>`.
+4. Validate with `pi mcp list`, run `/reload`, then inspect the advertised namespace and exact tool schemas before searching.
+
+Historical setup commands are not authoritative. This skill itself performs none of these setup actions.
