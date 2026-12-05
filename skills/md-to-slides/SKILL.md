@@ -5,10 +5,10 @@ description: Convert a Markdown file into a self-contained HTML slide deck using
 
 # md-to-slides
 
-Turn a Markdown file into an HTML slide deck with **Marp** (`@marp-team/marp-cli`). The core command is:
+Turn a Markdown file into an HTML slide deck with **Marp** (`@marp-team/marp-cli@4.5.1`). The core command is:
 
 ```bash
-npx --yes @marp-team/marp-cli --html --no-stdin <input.md> -o <output.html>
+npx --yes @marp-team/marp-cli@4.5.1 --html --no-stdin <input.md> -o <output.html>
 ```
 
 `--html` allows raw HTML in the Markdown to pass through to the rendered slides (needed for manual layout tweaks like `<br>`, `<div>`, columns). `--no-stdin` is **required in this non-interactive/sandbox context**: without it Marp waits for data on stdin (there is no TTY) and never processes the file argument, so the command hangs and produces no output.
@@ -55,7 +55,7 @@ If the input has **no** `marp: true` front matter, Marp still renders but with d
 
 3a. **Direct render (structure is fine):**
    ```bash
-   npx --yes @marp-team/marp-cli --html --no-stdin <input.md> -o <input-basename>.html
+   npx --yes @marp-team/marp-cli@4.5.1 --html --no-stdin <input.md> -o <input-basename>.html
    ```
 
 3b. **Restructure path (content would overflow / isn't slide-shaped):**
@@ -63,7 +63,7 @@ If the input has **no** `marp: true` front matter, Marp still renders but with d
    - Apply the fixes in "Restructuring rules" (add front matter, split overlong slides on `---`, trim/condense, break long code blocks, etc.). **Never edit the user's original file** — the temp file is the only thing you modify.
    - Render from the temp file:
      ```bash
-     npx --yes @marp-team/marp-cli --html --no-stdin <input-basename>.slides.tmp.md -o <input-basename>.html
+     npx --yes @marp-team/marp-cli@4.5.1 --html --no-stdin <input-basename>.slides.tmp.md -o <input-basename>.html
      ```
 
 4. **Verify the output.** The render must succeed (exit 0, output file exists and is non-empty). If Marp printed overflow warnings, or a slide still looks too dense, iterate on the temp file and re-render.
@@ -97,19 +97,19 @@ Flag the Markdown as "not slide-safe" and take the restructure path if any of th
 
 ```bash
 # HTML deck (default use case)
-npx --yes @marp-team/marp-cli --html --no-stdin deck.md -o deck.html
+npx --yes @marp-team/marp-cli@4.5.1 --html --no-stdin deck.md -o deck.html
 
-# PDF / PPTX (only if asked)
-npx --yes @marp-team/marp-cli --html --no-stdin deck.md -o deck.pdf
-npx --yes @marp-team/marp-cli --html --no-stdin deck.md -o deck.pptx
+# PDF / PPTX (only if asked; requires a Chrome/Chromium browser Marp can use)
+npx --yes @marp-team/marp-cli@4.5.1 --html --no-stdin deck.md -o deck.pdf
+npx --yes @marp-team/marp-cli@4.5.1 --html --no-stdin deck.md -o deck.pptx
 
 # Pick a built-in theme
-npx --yes @marp-team/marp-cli --html --no-stdin --theme gaia deck.md -o deck.html
+npx --yes @marp-team/marp-cli@4.5.1 --html --no-stdin --theme gaia deck.md -o deck.html
 ```
 
 ## Notes
 
 - `--yes` avoids an interactive install prompt on first `npx` run.
 - `--no-stdin` is required whenever Marp runs without a TTY (agent/sandbox/CI); otherwise it blocks reading stdin and ignores the file argument.
-- PDF/PPTX export needs a Chromium/Chrome that Marp can drive; the sandbox already has a bundled Chromium from the Playwright install (see `sbx-spec.yaml`). Set `CHROME_PATH` if Marp can't find it.
+- PDF/PPTX export requires a Chrome/Chromium browser that Marp can use; if one is not available, report that dependency instead of attempting export. Set `CHROME_PATH` when an installed browser is not detected automatically.
 - Keep the **original Markdown untouched**; all fixes go into the temp file, which is deleted on success.
