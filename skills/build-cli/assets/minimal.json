@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencli.org/draft.json",
+  "opencli": "0.1",
+  "info": { "description": "Fixture CLI", "version": "1.0.0" },
+  "command": {
+    "name": "fixture-cli",
+    "description": "A fixture command line interface.",
+    "options": [
+      { "name": "--verbose", "aliases": ["-v"], "description": "Enable verbose output", "recursive": true }
+    ],
+    "commands": [
+      {
+        "name": "greet",
+        "description": "Greet a selected person.",
+        "arguments": [
+          { "name": "person", "required": true, "acceptedValues": ["Ada", "Lin"] }
+        ],
+        "options": [
+          { "name": "--style", "arguments": [{ "name": "style", "required": false }], "acceptedValues": ["short", "long"], "description": "Greeting style" }
+        ],
+        "examples": ["fixture-cli greet Ada --output json"]
+      }
+    ]
+  }
+}

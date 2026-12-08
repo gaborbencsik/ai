@@ -1,0 +1,9 @@
+import type { Result } from "./types.ts";
+
+type NotImplementedInput = { arguments: string[]; options: object };
+
+type NotImplementedValue = { status: "not_implemented"; command: string; received: number };
+
+export function {{camel name}}NotImplemented(input: NotImplementedInput): Result<NotImplementedValue> {
+  return { ok: true, value: { status: "not_implemented", command: {{json name}}, received: input.arguments.length } };
+}

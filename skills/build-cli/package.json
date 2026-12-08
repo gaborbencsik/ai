@@ -1,0 +1,16 @@
+{
+  "name": "opencli-skeleton-generator",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "preflight": "bash scripts/preflight.sh",
+    "test": "node --test scripts/test/*.test.ts"
+  },
+  "dependencies": {
+    "commander": "14.0.0",
+    "handlebars": "4.7.8"
+  }
+}

@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+import { Command, CommanderError, Option } from "commander";
+
+{{#each commands}}import { add{{pascal name}}Command } from "./commands/{{name}}/{{name}}.register.ts";
+{{/each}}
+
+export function createProgram(): Command {
+  const program = new Command().name({{json name}}).description({{json description}}).showHelpAfterError()
+    .addHelpText("after", "\nRun '{{name}} <command> --help' for details.").action(() => program.outputHelp());
+
+  program.exitOverride((error) => {
+    error.exitCode = error.exitCode === 0 ? 0 : 2;
+    throw error;
+  });
+
+{{#each rootOptions}}  {{optionLine this "program"}}
+{{/each}}
+{{#each commands}}  add{{pascal name}}Command(program);
+{{/each}}
+
+  return program;
+}
+
+const program = createProgram();
+
+try {
+  await program.parseAsync(process.argv);
+} catch (error) {
+  presentExit(error);
+}
+
+function presentExit(error: Error): void {
+  if (!(error instanceof CommanderError)) return presentUnexpected(error);
+
+  if (error.code !== "commander.helpDisplayed") console.error(`Error: ${error.message}`);
+  process.exitCode = error.exitCode;
+}
+
+function presentUnexpected(error: Error): void {
+  console.error(`Error: ${String(error)}`);
+  process.exitCode = 1;
+}

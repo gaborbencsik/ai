@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { test } from "node:test";
+
+test("root help discovers generated commands", () => {
+  const result = spawnSync(process.execPath, ["scripts/cli.ts"], { encoding: "utf8" });
+
+  assert.equal(result.status, 0);
+{{#each commands}}  assert.match(result.stdout, /{{name}}/);
+{{/each}}  });
+
+{{#each commands}}test("{{name}} presents a JSON business result", () => {
+  const result = spawnSync(process.execPath, ["scripts/cli.ts", {{json name}}].concat({{json testArguments}}, ["--output", "json"]), { encoding: "utf8" });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(result.stdout).status, "not_implemented");
+});
+
+{{#if requiresArguments}}test("{{name}} rejects missing positional input", () => {
+  const result = spawnSync(process.execPath, ["scripts/cli.ts", {{json name}}], { encoding: "utf8" });
+
+  assert.equal(result.status, 2);
+});
+
+{{/if}}test("{{name}} rejects invalid output choices", () => {
+  const result = spawnSync(process.execPath, ["scripts/cli.ts", {{json name}}, "--output", "invalid"], { encoding: "utf8" });
+
+  assert.equal(result.status, 2);
+});
+
+{{/each}}

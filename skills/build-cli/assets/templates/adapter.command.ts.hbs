@@ -1,0 +1,8 @@
+import { {{camel name}}NotImplemented } from "../business/{{name}}-not-implemented.ts";
+import type { Result } from "../business/types.ts";
+
+type CommandInput = { arguments: string[]; options: object };
+
+export function execute{{pascal name}}(input: CommandInput): Result<{ status: "not_implemented"; command: string }> {
+  return {{camel name}}NotImplemented(input);
+}

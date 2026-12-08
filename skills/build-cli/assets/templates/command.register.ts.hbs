@@ -1,0 +1,14 @@
+import { Argument, Option } from "commander";
+import type { Command } from "commander";
+
+import { run{{pascal name}} } from "./{{name}}.command.ts";
+
+export function add{{pascal name}}Command(program: Command): void {
+  const command = program.command({{json name}}).description({{json description}}).addOption(new Option("--output <format>", "text or json").choices(["text", "json"]).default("text"));
+{{#if hidden}}  command.hideHelp();
+{{/if}}{{#each aliases}}  command.alias({{json this}});
+{{/each}}{{#each arguments}}  {{argumentLine this}}
+{{/each}}{{#each inheritedOptions}}  {{optionLine this "command"}}
+{{/each}}{{#each options}}  {{optionLine this "command"}}
+{{/each}}  command.addHelpText("after", {{json helpText}}).action((...values) => run{{pascal name}}(values));
+}
