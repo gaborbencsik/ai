@@ -1,0 +1,14 @@
+[
+  {"query":"Implement the new account endpoint and its tests.","should_trigger":true},
+  {"query":"Fix this TypeScript compile error.","should_trigger":true},
+  {"query":"Refactor the payment service without changing behavior.","should_trigger":true},
+  {"query":"Create a migration script for these records.","should_trigger":true},
+  {"query":"Update the Terraform module and validate it.","should_trigger":true},
+  {"query":"Írd meg ezt a függvényt és a unit teszteket.","should_trigger":true},
+  {"query":"Rename this unreleased API and do not keep the old shape.","should_trigger":true},
+  {"query":"Change this payload, but ask me first if compatibility is unclear.","should_trigger":true},
+  {"query":"Review this repository without modifying anything.","should_trigger":false},
+  {"query":"Explain SOLID with examples, but do not edit code.","should_trigger":false},
+  {"query":"Write a project status email.","should_trigger":false},
+  {"query":"Search the docs for the API limit.","should_trigger":false}
+]

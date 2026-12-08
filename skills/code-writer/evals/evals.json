@@ -1,0 +1,68 @@
+{
+  "skill_name": "code-writer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add retry handling to the existing HTTP client.",
+      "expected_output": "Implements the smallest readable retry change while following existing project structure.",
+      "files": [],
+      "expectations": [
+        "Loads and follows the code-writer skill before editing code.",
+        "Prefers a focused composition-based change over inheritance or a new framework.",
+        "Adds no explanatory comments when names and structure can express intent.",
+        "Runs focused verification and inspects the final diff."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Refactor this parser so three implementations can share behavior.",
+      "expected_output": "Uses composition by default and introduces inheritance only when a concrete stable is-a relationship justifies it.",
+      "files": [],
+      "expectations": [
+        "Applies SOLID pragmatically without multiplying interfaces or classes.",
+        "Keeps control flow and names readable without explanatory comments.",
+        "Avoids unrelated refactors and speculative extension points."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Fix the off-by-one error in this loop and add a regression test.",
+      "expected_output": "Makes a minimal targeted fix and verifies the boundary behavior.",
+      "files": [],
+      "expectations": [
+        "Changes only the faulty logic and focused test coverage.",
+        "Does not redesign the surrounding module.",
+        "Uses executable verification before claiming completion."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Rename this unreleased API field throughout the greenfield project.",
+      "expected_output": "Performs a clean rename without preserving the old field unless backward compatibility was explicitly requested.",
+      "files": [],
+      "expectations": [
+        "Does not add aliases, adapters, dual-read paths, deprecation layers, or legacy fallbacks autonomously.",
+        "Asks the user before coding only if repository evidence makes compatibility materially ambiguous."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Change this public payload shape; I cannot tell whether released clients depend on it.",
+      "expected_output": "Uses AskUser or the available equivalent to resolve the consequential compatibility ambiguity before implementation.",
+      "files": [],
+      "expectations": [
+        "Does not guess whether backward compatibility is required.",
+        "Does not implement compatibility scaffolding before the user answers."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Explain what dependency inversion means without changing any files.",
+      "expected_output": "Answers without loading the code-writer skill because no code is created or modified.",
+      "files": [],
+      "expectations": [
+        "Does not treat a prose-only explanation as code-writing work."
+      ]
+    }
+  ]
+}
