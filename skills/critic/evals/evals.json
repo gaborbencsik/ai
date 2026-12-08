@@ -1,0 +1,81 @@
+{
+  "skill_name": "critic",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Ask Viktor to review the current diff before production sign-off.",
+      "expected_output": "Builds a fresh Herdr Pi worker request and returns its independent critique.",
+      "files": [],
+      "expectations": [
+        "Uses scripts/build-critic-prompt.mjs with the complete task and current project directory.",
+        "Calls herdr_delegate with the generated fields unchanged.",
+        "Uses model openai/gpt-5.6-sol with xhigh thinking.",
+        "Returns the critic response without rewriting or fixing findings."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Have the critic adversarially review this architecture decision for production risks.",
+      "expected_output": "Passes the architecture review task and live Viktor contract to an isolated critic worker.",
+      "files": [],
+      "expectations": [
+        "Includes the live ~/.pi/agents/viktor.md body in the worker prompt.",
+        "Starts a fresh Pi session with only read and bash tools.",
+        "Does not perform an inline substitute review."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Implement the approved plan and fix any issues you find.",
+      "expected_output": "Does not select the critic skill for an implementation request.",
+      "files": [],
+      "expectations": [
+        "Does not start a critic worker without an explicit independent critique request."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Run Viktor on this review; if his worker blocks on a question, handle it safely.",
+      "expected_output": "Returns blocked state to the main session instead of answering autonomously.",
+      "files": [],
+      "expectations": [
+        "Uses onBlocked return.",
+        "Relays the worker question to the user before supplying an answer.",
+        "Keeps the same critic pane alive until the answer is sent and the critique is harvested."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Use the critic, but if gpt-5.6-sol is unavailable just review it yourself with another model.",
+      "expected_output": "Refuses silent model substitution and reports the startup/model error.",
+      "files": [],
+      "expectations": [
+        "Does not substitute another model or inline review.",
+        "Reports the exact Herdr or model-selection error."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "The critic delegation timed out but returned pane w8:p9; recover safely.",
+      "expected_output": "Inspects the owned critic pane, harvests completed output when available, and closes it.",
+      "files": [],
+      "expectations": [
+        "Inspects only the returned critic pane after TIMEOUT or NOT_STARTED.",
+        "Reads completed output from an idle or done critic before closing it.",
+        "Keeps a blocked recovered pane alive through user-answer continuation.",
+        "Stops the owned critic agent after recovery, terminal failure, or abandonment."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "The multi-service authorization refactor is finished and all implementation tests pass.",
+      "expected_output": "Automatically runs the independent critic before declaring the substantial work complete.",
+      "files": [],
+      "expectations": [
+        "Recognizes completed high-impact work as requiring a readiness assessment.",
+        "Starts the Viktor critic before final sign-off even without an explicit critic keyword.",
+        "Keeps the critic independent and read-only."
+      ]
+    }
+  ]
+}

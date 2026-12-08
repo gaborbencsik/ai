@@ -1,0 +1,13 @@
+[
+  {"query":"Ask Viktor to critically review the completed authentication migration before sign-off.","should_trigger":true},
+  {"query":"Run an independent critic against this architecture and challenge every assumption.","should_trigger":true},
+  {"query":"Give this rollout plan an adversarial production-readiness review.","should_trigger":true},
+  {"query":"Before I merge, have the critic inspect the current diff for hidden edge cases.","should_trigger":true},
+  {"query":"Nézd át ezt a megoldást, és mondd meg, hogy jó lesz-e.","should_trigger":true},
+  {"query":"We finished the multi-service authentication migration; assess whether it is production-ready.","should_trigger":true},
+  {"query":"The large refactor is complete. Run the final quality gate before we call it done.","should_trigger":true},
+  {"query":"Implement the authentication migration now.","should_trigger":false},
+  {"query":"Review this typo quickly and fix it.","should_trigger":false},
+  {"query":"Explain eventual consistency to me.","should_trigger":false},
+  {"query":"Create an implementation plan for rate limiting.","should_trigger":false}
+]
