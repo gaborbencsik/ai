@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bounded saved-Pi numeric projection (not raw session schema)",
+  "$ref": "#/$defs/projection",
+  "$defs": {
+    "number": {"type": ["number", "null"], "minimum": 0},
+    "id": {"type": "string", "minLength": 1, "maxLength": 512},
+    "label": {"type": ["string", "null"], "maxLength": 256},
+    "call": {"type": "object", "additionalProperties": false, "required": ["id", "name"], "properties": {"id": {"$ref": "#/$defs/id"}, "name": {"$ref": "#/$defs/label"}}},
+    "nested": {"type": "object", "additionalProperties": false, "required": ["id", "name", "durationMs"], "properties": {"id": {"$ref": "#/$defs/id"}, "name": {"$ref": "#/$defs/label"}, "durationMs": {"$ref": "#/$defs/number"}}},
+    "usage": {"type": ["object", "null"], "additionalProperties": false, "required": ["input", "output", "cacheRead", "cacheWrite", "totalTokens", "cacheWrite1h", "reasoning", "imageOutput", "providerCost", "recordedEstimate"], "properties": {"input": {"type": "number", "minimum": 0}, "output": {"type": "number", "minimum": 0}, "cacheRead": {"type": "number", "minimum": 0}, "cacheWrite": {"type": "number", "minimum": 0}, "totalTokens": {"type": "number", "minimum": 0}, "cacheWrite1h": {"$ref": "#/$defs/number"}, "reasoning": {"$ref": "#/$defs/number"}, "imageOutput": {"$ref": "#/$defs/number"}, "providerCost": {"$ref": "#/$defs/number"}, "recordedEstimate": {"$ref": "#/$defs/number"}}},
+    "event": {"type": "object", "additionalProperties": false, "required": ["sessionId", "id", "parentId", "type", "timestampMs", "role", "provider", "model", "usageExpected", "usage", "responseDurationMs", "topLevelCalls", "nestedCalls", "nestedComplete"], "properties": {
+      "sessionId": {"$ref": "#/$defs/id"}, "id": {"$ref": "#/$defs/id"}, "parentId": {"type": ["string", "null"]}, "type": {"enum": ["message", "usage", "model_change", "thinking_level_change", "compaction", "branch_summary", "custom", "custom_message", "context_edit", "label", "session_info"]},
+      "parentSessionId": {"$ref": "#/$defs/id"},
+      "messageTimestampMs": {"$ref": "#/$defs/number"},
+      "toolResultCallId": {"$ref": "#/$defs/label"}, "toolResultName": {"$ref": "#/$defs/label"},
+      "timestampMs": {"type": "number", "minimum": 0}, "role": {"$ref": "#/$defs/label"}, "provider": {"$ref": "#/$defs/label"}, "model": {"$ref": "#/$defs/label"}, "usageExpected": {"type": "boolean"}, "usage": {"$ref": "#/$defs/usage"}, "responseDurationMs": {"$ref": "#/$defs/number"}, "topLevelCalls": {"type": "array", "maxItems": 10000, "items": {"$ref": "#/$defs/call"}}, "nestedCalls": {"type": "array", "maxItems": 10000, "items": {"$ref": "#/$defs/nested"}}, "nestedComplete": {"type": ["boolean", "null"]}
+    }},
+    "session": {"type": "object", "additionalProperties": false, "required": ["id", "startMs", "endMs", "parentReferenceSha256"], "properties": {"id": {"$ref": "#/$defs/id"}, "startMs": {"type": "number", "minimum": 0}, "endMs": {"type": "number", "minimum": 0}, "parentReferenceSha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}}},
+    "ancestry": {"type": "object", "additionalProperties": false, "required": ["version", "childSessionId", "childSha256", "parentReferenceSha256", "sources", "entries"], "properties": {
+      "version": {"const": "1.0.0"}, "childSessionId": {"$ref": "#/$defs/id"}, "childSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "parentReferenceSha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+      "sources": {"type": "array", "maxItems": 10000, "items": {"type": "object", "additionalProperties": false, "required": ["sessionId", "sha256", "length"], "properties": {"sessionId": {"$ref": "#/$defs/id"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "length": {"type": "integer", "minimum": 1}}}},
+      "entries": {"type": "array", "maxItems": 100000, "items": {"type": "object", "additionalProperties": false, "required": ["id", "originSessionId", "originParentId", "originParentSessionId", "entrySha256"], "properties": {"id": {"$ref": "#/$defs/id"}, "originSessionId": {"$ref": "#/$defs/id"}, "originParentId": {"type": ["string", "null"]}, "originParentSessionId": {"type": ["string", "null"]}, "entrySha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}}
+    }},
+    "projection": {"type": "object", "additionalProperties": false, "required": ["adapter", "definitions", "sessions", "events", "coverage", "snapshotSelection", "projectionSha256"], "properties": {
+      "adapter": {"const": "saved-pi-v3-numeric-and-identity-v1"},
+      "ancestry": {"$ref": "#/$defs/ancestry"},
+      "definitions": {"type": "object", "additionalProperties": false, "required": ["elapsed", "usage", "calls", "cost"], "properties": {"elapsed": {"type": "string", "minLength": 1}, "usage": {"type": "string", "minLength": 1}, "calls": {"type": "string", "minLength": 1}, "cost": {"type": "string", "minLength": 1}}},
+      "requiredMeasures": {"type": "array", "uniqueItems": true, "items": {"enum": ["elapsedMs", "eventCount", "topLevelCallCount", "nestedCallCount", "usage.input", "usage.output", "usage.cacheRead", "usage.cacheWrite", "usage.totalTokens", "usage.providerCost", "usage.recordedEstimate"]}},
+      "sessions": {"type": "array", "minItems": 1, "maxItems": 10000, "items": {"$ref": "#/$defs/session"}}, "events": {"type": "array", "maxItems": 100000, "items": {"$ref": "#/$defs/event"}},
+      "coverage": {"type": "object", "additionalProperties": false, "required": ["scope", "complete", "expectedSessions", "observedSessions"], "properties": {"scope": {"type": "string", "minLength": 1}, "complete": {"type": "boolean"}, "expectedSessions": {"type": ["integer", "null"], "minimum": 1}, "observedSessions": {"type": "integer", "minimum": 1}}},
+      "snapshotSelection": {"enum": ["unauthenticated", "verified-by-trusted-provider", "synthetic"]}, "projectionSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+    }}
+  }
+}

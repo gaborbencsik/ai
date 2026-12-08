@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "entry": "index.ts",
+  "exposure": "direct",
+  "defaultActive": false,
+  "actions": {
+    "agentkit_occurrence": ["resolve", "list", "compare"],
+    "agentkit_workspace": ["verify", "diff"],
+    "agentkit_runtime": ["check", "locate", "attest"],
+    "agentkit_evidence": ["verify", "compare-code"],
+    "agentkit_delivery": ["check", "verify"],
+    "agentkit_bookkeeping": ["propose", "validate", "verify"],
+    "agentkit_metrics": ["extract", "summarize", "compare"]
+  },
+  "deniedOptions": ["output-root", "cache-root", "allow-write", "approval"],
+  "dataPolicy": {
+    "default": "canonical trusted ExtensionToolContext.cwd only, never filesystem root",
+    "extraRoots": "trusted fixed createReadonlyExtension host builder only; maximum 8; never tool parameters, environment or project config",
+    "manifestPreflight": "pin explicit source documents, validate indirect roots before execution, execute preflight bytes and reject changed live identity",
+    "indirectReads": ["workspace data.root/data.repo/dependencies.sourcePath", "runtime candidates[].root/manifest and pinned native companions/artifacts", "code data.repo and committed members", "delivery data.root/data.repo and task.json/candidate.json", "bookkeeping publication.root/proposal.root/journalPath/files[].path", "fixed package schemas and dependency closure"],
+    "gitPolicy": "nearest alias-free .git directory only inside approved data roots, explicitly bound; outside-root ancestor policy unqualified; at most 10000 control entries and 65536 bytes per routing/config file; no external gitdir, commondir, alternates, http-alternates, grafts or shallow routing; closed local config keys; fixed read-only Git verbs"
+  },
+  "sandbox": {
+    "platform": "tested macOS sandbox-exec and Node 24 only; no unrestricted fallback",
+    "persistentFilesystemWrites": "deny",
+    "network": "deny",
+    "nullDeviceException": "fixed canonical root-owned /dev/null character device read/write-data only, checked before profile use; no other device or persistent write grant",
+    "exec": "fixed Node worker to fixed /Library/Developer/CommandLineTools/usr/bin/git only; Git cannot launch further executables",
+    "signals": "fixed Node process may signal its own children only; tracked fixed Git handles terminate with SIGTERM then SIGKILL after 1000ms; close awaited",
+    "abruptDeath": "external SIGKILL or host death can bypass worker cleanup; unconditional descendant cleanup is not claimed"
+  },
+  "bounds": {"toolOutputBytes": 51200, "perInputBytesDefault": 16777216, "perInputBytesMaximum": 67108864, "preflightAggregateBytesMaximum": 67108864, "preflightDocumentsMaximum": 10000, "gitControlEntriesMaximum": 10000, "workerTimeoutMs": 15000},
+  "defaultAdapters": "reviewed common emptyAdapters only; no authority, document, runtime, metrics, resolver or host mutation adapter supplied",
+  "qualification": "seven registered names and 18 schemas are not universally functional or domain acceptance; native runtime pins and missing document/build/semantic providers retain their existing gates",
+  "exampleDefinition": "pi/examples/readonly-agent.md; disabled, schema-checked example only; canonical scope and enablement require human decision"
+}

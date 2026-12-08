@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:agent-kit:provider-contracts:1.0.0",
+  "description": "Implemented provider return DTO compatibility only; never authenticates authority. Semantic pointer, hash binding, policy and provenance checks remain in groups.",
+  "oneOf": [
+    { "$ref": "#/$defs/documentsContract" },
+    { "$ref": "#/$defs/documentsReport" },
+    { "$ref": "#/$defs/gitPolicy" },
+    { "$ref": "#/$defs/casProof" }
+  ],
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "gitObject": { "type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$" },
+    "document": { "enum": ["input", "catalog"] },
+    "pointer": { "type": "string", "minLength": 1, "pattern": "^/" },
+    "member": {
+      "type": "object", "additionalProperties": false, "required": ["document", "pointer"],
+      "properties": { "document": { "$ref": "#/$defs/document" }, "pointer": { "$ref": "#/$defs/pointer" } }
+    },
+    "delta": {
+      "type": "object", "additionalProperties": false, "required": ["document", "pointer", "operation"],
+      "properties": { "document": { "$ref": "#/$defs/document" }, "pointer": { "$ref": "#/$defs/pointer" }, "operation": { "enum": ["append", "replace"] } }
+    },
+    "schemaArtifact": {
+      "type": "object", "additionalProperties": false, "required": ["role", "path", "sha256"],
+      "properties": { "role": { "$ref": "#/$defs/document" }, "path": { "$ref": "#/$defs/text" }, "sha256": { "$ref": "#/$defs/digest" } }
+    },
+    "documentsContract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["contractIdentity", "schemaArtifacts", "allowedDeltas", "historyPolicy", "selectionPolicy", "operationRecordPolicy"],
+      "properties": {
+        "contractIdentity": { "$ref": "#/$defs/text" },
+        "schemaArtifacts": { "type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [
+          { "allOf": [{ "$ref": "#/$defs/schemaArtifact" }, { "type": "object", "properties": { "role": { "const": "input" } } }] },
+          { "allOf": [{ "$ref": "#/$defs/schemaArtifact" }, { "type": "object", "properties": { "role": { "const": "catalog" } } }] }
+        ] },
+        "allowedDeltas": { "type": "array", "maxItems": 10000, "items": { "$ref": "#/$defs/delta" } },
+        "historyPolicy": {
+          "type": "object", "additionalProperties": false, "required": ["appendOnly", "immutable", "preserveNulls"],
+          "properties": {
+            "appendOnly": { "type": "array", "maxItems": 10000, "items": { "$ref": "#/$defs/member" } },
+            "immutable": { "type": "array", "maxItems": 10000, "items": { "$ref": "#/$defs/member" } },
+            "preserveNulls": { "const": true }
+          }
+        },
+        "selectionPolicy": { "type": "object", "additionalProperties": false, "required": ["selectedInventory", "supplemental"], "properties": { "selectedInventory": { "const": "preserve" }, "supplemental": { "const": "separate" } } },
+        "operationRecordPolicy": { "type": "object", "additionalProperties": false, "required": ["storage"], "properties": { "storage": { "const": "external-proposal-journal" } } }
+      }
+    },
+    "finding": {
+      "type": "object", "additionalProperties": false, "required": ["code", "pointer", "document"],
+      "properties": { "code": { "$ref": "#/$defs/text" }, "pointer": { "type": "string" }, "document": { "$ref": "#/$defs/document" } }
+    },
+    "pairHashes": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/digest" } },
+    "documentsReport": {
+      "type": "object", "additionalProperties": false, "required": ["valid", "findings", "baselineFindings", "inputHashes", "candidateHashes", "contractIdentity"],
+      "properties": {
+        "valid": { "type": "boolean" },
+        "findings": { "type": "array", "maxItems": 10000, "items": { "$ref": "#/$defs/finding" } },
+        "baselineFindings": { "type": "array", "maxItems": 10000, "items": { "$ref": "#/$defs/finding" } },
+        "inputHashes": { "$ref": "#/$defs/pairHashes" }, "candidateHashes": { "$ref": "#/$defs/pairHashes" }, "contractIdentity": { "$ref": "#/$defs/text" }
+      }
+    },
+    "person": {
+      "type": "object", "additionalProperties": false, "required": ["name", "email", "date"],
+      "properties": { "name": { "$ref": "#/$defs/text" }, "email": { "$ref": "#/$defs/text" }, "date": { "type": "string", "pattern": "^[0-9]+ [+-][0-9]{4}$" } }
+    },
+    "gitPolicy": {
+      "type": "object", "additionalProperties": false, "required": ["version", "ref", "author", "committer", "hooks", "signing", "objectWrites", "refUpdate", "worktreeWrites"],
+      "properties": {
+        "version": { "const": "1.0.0" }, "ref": { "type": "string", "pattern": "^refs/heads/.+" },
+        "author": { "$ref": "#/$defs/person" }, "committer": { "$ref": "#/$defs/person" },
+        "hooks": { "const": "none" }, "signing": { "const": "none" }, "objectWrites": { "const": true },
+        "refUpdate": { "const": "expected-old-head" }, "worktreeWrites": { "const": false }
+      }
+    },
+    "casProof": {
+      "type": "object", "additionalProperties": false, "required": ["ref", "expectedOldHead", "newCommit", "published"],
+      "properties": { "ref": { "type": "string", "pattern": "^refs/heads/.+" }, "expectedOldHead": { "$ref": "#/$defs/gitObject" }, "newCommit": { "$ref": "#/$defs/gitObject" }, "published": { "const": true } }
+    }
+  }
+}

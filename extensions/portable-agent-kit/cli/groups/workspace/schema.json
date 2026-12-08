@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent-kit task DTO (new tooling contract; not a catalog schema)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "operationId", "base", "paths", "preservationPaths"],
+  "properties": {
+    "version": { "const": "1.0.0" },
+    "operationId": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "base": { "type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$" },
+    "paths": { "type": "array", "minItems": 1, "maxItems": 10000, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "preservationPaths": { "type": "array", "maxItems": 10000, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+  }
+}

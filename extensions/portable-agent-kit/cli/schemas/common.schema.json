@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent kit common versioned contracts",
+  "$ref": "#/$defs/manifest",
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "axes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sourceExecution", "qualification", "helperOnly", "prerequisites", "targetOutcome", "completeDeliverable"],
+      "properties": {
+        "sourceExecution": { "enum": ["not_run", "passed", "failed", "unproven"] },
+        "qualification": { "enum": ["not_run", "passed", "failed", "unproven"] },
+        "helperOnly": { "type": "boolean" },
+        "prerequisites": { "enum": ["satisfied", "missing", "unproven"] },
+        "targetOutcome": { "type": ["string", "null"] },
+        "completeDeliverable": { "enum": ["unproven", "proven", "failed"] }
+      }
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["identity", "sha256", "kind"],
+      "properties": {
+        "identity": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/hash" },
+        "kind": { "enum": ["committed", "snapshot", "synthetic"] },
+        "commit": { "type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$" },
+        "projectionSha256": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "length", "mode", "role", "sourceIdentity"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "$ref": "#/$defs/hash" },
+        "length": { "type": "integer", "minimum": 0 },
+        "mode": { "enum": ["100644", "100755"] },
+        "role": { "type": "string", "minLength": 1 },
+        "sourceIdentity": { "type": "string", "minLength": 1 },
+        "blob": { "type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$" }
+      }
+    },
+    "manifest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "kind", "sources", "artifacts", "axes", "data"],
+      "properties": {
+        "version": { "const": "1.0.0" },
+        "kind": { "enum": ["workspace", "runtime", "attestation", "evidence", "code", "task", "candidate", "prepared", "delivery", "proposal", "bookkeeping", "metrics"] },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" } },
+        "axes": { "$ref": "#/$defs/axes" },
+        "data": { "type": "object" }
+      }
+    }
+  }
+}

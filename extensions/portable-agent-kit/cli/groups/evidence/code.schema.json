@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Committed code proof projection",
+  "type": "object", "additionalProperties": false,
+  "required": ["adapter", "repo", "commit", "references", "requestedProof"],
+  "properties": {
+    "adapter": {"const": "committed-code-v1"}, "repo": {"type": "string", "minLength": 1},
+    "commit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
+    "references": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["reference", "resolution"], "properties": {"reference": {"type": "string", "pattern": "^result:[^\\s]+$"}, "resolution": {"const": "unresolved"}}}},
+    "requestedProof": {"enum": ["metadata", "dereferenced"]}, "prose": {"type": "string"}
+  }
+}

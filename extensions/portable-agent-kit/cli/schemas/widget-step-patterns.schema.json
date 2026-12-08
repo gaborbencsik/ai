@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Content Center widget step patterns",
+  "description": "Reading index beside widget-scenarios.json, not executable bindings. Each unchanged full step text appears once with every original occurrence. Parameterized templates describe literal textual forms only; semantic groups use deterministic first-match lexical classification, not proof of equivalent business behavior. Resolve scenarioId in the sibling catalog to recover widget, scenario, ordered context and expanded Outline metadata. Pattern order is classification precedence; steps and occurrences retain first-source order. Exact duplicates share occurrence references, not business meaning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "patterns", "scenarioSpecification"],
+  "properties": {
+    "$schema": { "type": "string", "minLength": 1 },
+    "scenarioSpecification": {
+      "type": "object",
+      "description": "Scenario-level source-specification completeness ONLY, not implementation status, execution readiness or PASS. Uses the worst occurrence under the source-review classification: specified = every occurrence has a source-supported planned case and no scoped source question; partial = additional inspected contract guidance is recorded, but concrete inputs/procedure/oracle or a source conflict remain unresolved, with no occurrence classified unresolved; unresolved = at least one occurrence retains a bounded unresolved requirement without a completed implementation-guiding case. Source-report open maps to unresolved without changing meaning; bulk notes or requirement rewording alone are not counted as specified. Keys are exact occurrence scenarioId values (widget:scenario-source-line, optionally :example-source-line); exact inventory equality requires semantic validation.",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*:[1-9][0-9]*(?::[1-9][0-9]*)?$(?![\\s\\S])" },
+      "additionalProperties": { "enum": ["specified", "partial", "unresolved"] }
+    },
+    "patterns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "category", "type", "description", "steps", "unification"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "category": {
+            "enum": ["static-contract-fixture-validation", "implementation-schema-dataset-context", "explicit-view-opening", "revision-readback-no-retry", "local-state-no-business-calls", "confirmation-once-execution", "accessibility-layout", "preview-mode-capability-routing", "ui-interaction", "other"]
+          },
+          "type": {
+            "enum": ["exact", "parameterized", "semantic"],
+            "description": "Exact means one literal step form; parameterized means the documented full-text placeholder form; semantic means a lexical topic index only. None implies an automatically executable shared binding."
+          },
+          "description": { "type": "string", "minLength": 1 },
+          "template": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Human-readable full-text template with explicit placeholders; original keywords, values and requirements remain in steps."
+          },
+          "unification": {
+            "type": "object",
+            "description": "Human-readable proposal for future unification, not an implemented signature or executable binding. Required for every exact, parameterized and semantic group.",
+            "additionalProperties": false,
+            "required": ["strategy", "parameters", "boundary"],
+            "properties": {
+              "strategy": { "type": "string", "minLength": 1 },
+              "parameters": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "type": "string", "minLength": 1 },
+                "description": "Candidate named template placeholders or context dimensions for future bindings or assertions, not implemented arguments; may be empty when no parameters are needed or subgroup review is needed."
+              },
+              "boundary": { "type": "string", "minLength": 1 }
+            }
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["step", "acceptanceCriteria", "test-cases", "execution-action", "observable-oracle", "scenario-context", "occurrences", "implementations", "verification"],
+              "properties": {
+                "step": { "type": "string", "minLength": 1 },
+                "sources": {
+                  "type": "array", "minItems": 1,
+                  "description": "Inspected source evidence for this step's specification. Occurrence scopes prevent shared wording from inheriting unrelated claims. Locators are exact JSON Pointers or line:N / lines:N-M; source existence alone is not evidence.",
+                  "items": { "$ref": "#/$defs/source-ref" }
+                },
+                "openQuestions": {
+                  "type": "array",
+                  "description": "Explicit bounded specification gaps or source conflicts; not implementation status or observed runtime results.",
+                  "items": { "$ref": "#/$defs/open-question" }
+                },
+                "acceptanceCriteria": {
+                  "type": "array",
+                  "description": "Requirements with stable human-readable IDs, scoped to applicable occurrences of this step; empty means not yet recorded. Shared text does not imply shared coverage.",
+                  "items": { "$ref": "#/$defs/acceptance-criterion" }
+                },
+                "test-cases": {
+                  "type": "array",
+                  "description": "Concrete verifying examples, each tracing to acceptance-criterion IDs and applicable occurrences; not observed results or executable bindings. Existing cases are preserved, not merged across scenarios.",
+                  "items": { "$ref": "#/$defs/test-case" }
+                },
+                "execution-action": { "$ref": "#/$defs/execution-action" },
+                "observable-oracle": { "$ref": "#/$defs/observable-oracle" },
+                "scenario-context": { "$ref": "#/$defs/scenario-context" },
+                "occurrenceAnnotations": {
+                  "type": "array", "minItems": 1,
+                  "description": "Occurrence-specific reviewed annotations where shared text alone cannot carry widget, action or oracle semantics. No adapter mapping or result is implied; every scope is a subset of the enclosing occurrences.",
+                  "items": {
+                    "type": "object", "additionalProperties": false,
+                    "required": ["occurrences", "scenario-context", "execution-action", "observable-oracle"],
+                    "properties": {
+                      "occurrences": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/occurrence-ref" } },
+                      "scenario-context": { "$ref": "#/$defs/scenario-context" },
+                      "execution-action": { "$ref": "#/$defs/execution-action" },
+                      "observable-oracle": { "$ref": "#/$defs/observable-oracle" },
+                      "notes": {
+                        "type": "string", "minLength": 1,
+                        "description": "Inspected, occurrence-scoped source guidance and prerequisites, including bounded partial procedures where a concrete case cannot yet be specified. Not a mapping, result, category override, or assertion that missing inputs exist. Sources are scoped in the enclosing step."
+                      }
+                    }
+                  }
+                },
+                "occurrences": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "$ref": "#/$defs/occurrence-ref" }
+                },
+                "implementations": {
+                  "type": "array",
+                  "description": "Scenario-occurrence-specific implementation mappings; an empty array means no mappings have been recorded, not an implementation status.",
+                  "items": { "$ref": "#/$defs/implementation" }
+                },
+                "verification": { "$ref": "#/$defs/verification" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "occurrence-ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenarioId", "stepIndex"],
+      "properties": {
+        "scenarioId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact scenarios[].id in sibling widget-scenarios.json, including :example-source-line for expanded Outline instances."
+        },
+        "stepIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Zero-based index in the resolved scenario's ordered steps array, including Background steps. Its step text must equal this entry's unchanged step text."
+        }
+      }
+    },
+    "source-ref": {
+      "type": "object", "additionalProperties": false,
+      "required": ["file", "locator", "occurrences"],
+      "properties": {
+        "file": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$", "minLength": 1 },
+        "locator": { "type": "string", "pattern": "^(?:/.*|line:[1-9][0-9]*|lines:[1-9][0-9]*-[1-9][0-9]*)$" },
+        "occurrences": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/occurrence-ref" } }
+      }
+    },
+    "open-question": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "question", "occurrences", "sources"],
+      "properties": {
+        "id": { "$ref": "#/$defs/tracking-id" },
+        "question": { "type": "string", "minLength": 1 },
+        "occurrences": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/occurrence-ref" } },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source-ref" } }
+      }
+    },
+    "tracking-id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "description": "Stable human-readable catalog-wide ID; uniqueness and reference integrity require a semantic check, not just schema validation."
+    },
+    "acceptance-criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "criterion", "occurrences"],
+      "properties": {
+        "id": { "$ref": "#/$defs/tracking-id" },
+        "criterion": { "type": "string", "minLength": 1 },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source-ref" } },
+        "occurrences": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/occurrence-ref" },
+          "description": "Must be a subset of the enclosing step's occurrences."
+        }
+      }
+    },
+    "test-case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "criterionIDs", "occurrences", "initialState", "input", "execution", "expectedOutcome"],
+      "properties": {
+        "id": { "$ref": "#/$defs/tracking-id" },
+        "criterionIDs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/tracking-id" },
+          "description": "IDs from this step's acceptanceCriteria. Each case occurrence must be within every referenced criterion's scope."
+        },
+        "occurrences": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/occurrence-ref" }
+        },
+        "initialState": { "type": "string", "minLength": 1 },
+        "input": { "type": "string", "minLength": 1 },
+        "execution": { "type": "string", "minLength": 1 },
+        "expectedOutcome": { "type": "string", "minLength": 1 },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source-ref" } }
+      }
+    },
+    "implementation": {
+      "type": "object",
+      "description": "An adapter-completeness mapping for the referenced occurrences of this step. Occurrence references must come from this step's occurrences array; status does not establish a passing verification result. definitionFile and adapterFile are repository-relative paths.",
+      "additionalProperties": false,
+      "required": ["occurrences", "status", "bindingId", "definitionFile", "adapterFile"],
+      "properties": {
+        "occurrences": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/occurrence-ref" }
+        },
+        "status": { "enum": ["unimplemented", "in_progress", "implemented", "blocked"] },
+        "bindingId": { "type": "string", "minLength": 1 },
+        "definitionFile": { "type": "string", "minLength": 1 },
+        "adapterFile": { "type": "string", "minLength": 1 }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "description": "Observed execution result for the referenced concrete test cases only, not all occurrences of this step. Requirements remain in acceptanceCriteria and are traced through testCases -> test-case criterionIDs, never copied here. Evidence and mapping paths are repository-relative. Empty arrays and null values mean no verification has been recorded; null result means not run or insufficient matching evidence.",
+      "additionalProperties": false,
+      "required": ["testCases", "command", "result", "evidence"],
+      "properties": {
+        "executions": {
+          "type": "array",
+          "description": "Additive occurrence-scoped case execution history. The four scalar fields remain the unchanged historical record. Each array entry records only its scoped cases and actual matching evidence, not scenario-wide PASS. For each occurrence/case the last applicable entry is current; null means unreached or insufficient complete predicate evidence, explained in evidence. Entries may not claim PASS merely from registration, setup, SDK ACK or a different case's PASS. Semantic validation must check scope subsets, case references and mixed outcomes independently.",
+          "items": { "$ref": "#/$defs/scoped-verification" }
+        },
+        "testCases": {
+          "type": "array",
+          "description": "IDs from this step's test-cases, not copied definitions or acceptance text.",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/tracking-id" }
+        },
+        "command": { "type": ["string", "null"] },
+        "result": { "enum": [null, "pass", "product_fail", "harness_fail", "blocked"] },
+        "evidence": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "scoped-verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["occurrences", "testCases", "command", "result", "evidence"],
+      "properties": {
+        "occurrences": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/occurrence-ref" } },
+        "testCases": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/tracking-id" } },
+        "command": { "type": ["string", "null"] },
+        "result": { "enum": [null, "pass", "product_fail", "harness_fail", "blocked"] },
+        "evidence": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "not-applicable": {
+      "const": "not_applicable",
+      "description": "Explicitly inapplicable annotation, established by conservative review of the step text and every original occurrence's effective Gherkin role. This is distinct from null, which means unknown or ambiguous."
+    },
+    "execution-action": {
+      "description": "Conservative descriptive action, not an executable binding. Null means unknown or ambiguous action semantics, including multiple distinct actions or possible fixture/setup execution. The string not_applicable means execution action truly does not apply, such as an assertion-only effective Then step whose every occurrence is consistently an assertion and whose text does not command or cause execution. The Gherkin keyword and pattern group do not establish an action. Internal categories: activate-control = activate a named control; fill-control = enter control input; press-key = explicit key press; select-item = choose an item; open-view/close-view = explicit view lifecycle; submit-form = submit input; confirm-action/cancel-action = explicit confirmation/cancellation; load-data = explicit data loading; receive-tool-result = actual result-return event; invoke-tool = explicit tool invocation; edit-value = explicit value change; local-ui-action = explicit local presentation or toggle action.",
+      "oneOf": [{ "type": "object" }, { "type": "null" }, { "$ref": "#/$defs/not-applicable" }],
+      "additionalProperties": false,
+      "required": ["category"],
+      "properties": {
+        "category": { "enum": ["activate-control", "fill-control", "press-key", "select-item", "open-view", "close-view", "submit-form", "confirm-action", "cancel-action", "load-data", "receive-tool-result", "invoke-tool", "edit-value", "local-ui-action"] }
+      }
+    },
+    "observable-oracle": {
+      "description": "Conservative single-category observable assertion, not a passing test result. Null means an unknown or ambiguous expected oracle, including explicitly required observables spanning distinct categories; no compound category or precedence selection. The string not_applicable means no oracle applies to a pure precondition or action/event step: every occurrence has the same effective Given or When role and the text has no assertion, expected outcome or required observable clause. An unclassified Then oracle remains null. Internal categories: visibility = visible/hidden UI; accessibility = native accessible semantics; enabled-state = enabled/disabled availability; selected-state = selected/checked state; content = asserted displayed or structured values; layout = composition/dimensions; tool-call = required call; tool-call-count = exact invocation count; tool-call-arguments = asserted request arguments; host-event = host lifecycle/handoff event; state-change/state-unchanged = changed/retained state; no-side-effect = explicitly absent calls, writes or handoffs; error-feedback = asserted error/unknown-outcome feedback; routing = inventory/mode route; revision-readback = revision or persisted readback requirement; schema-validation = explicit schema/static-contract fixture validation; screenshot-reference = explicit reference pixel comparison. Keywords and group membership alone are insufficient.",
+      "oneOf": [{ "type": "object" }, { "type": "null" }, { "$ref": "#/$defs/not-applicable" }],
+      "additionalProperties": false,
+      "required": ["category"],
+      "properties": {
+        "category": { "enum": ["visibility", "accessibility", "enabled-state", "selected-state", "content", "layout", "tool-call", "tool-call-count", "tool-call-arguments", "host-event", "state-change", "state-unchanged", "no-side-effect", "error-feedback", "routing", "revision-readback", "schema-validation", "screenshot-reference"] }
+      }
+    },
+    "scenario-context": {
+      "description": "Only unambiguous context dimensions; null means unknown or ambiguous context, including when no dimension is currently annotated. The string not_applicable is reserved for incontrovertibly context-independent global metadata to which widget, fixture, mode and view cannot semantically apply; ordinary source steps generally have applicable context. Omit ambiguous dimensions rather than inventing them. Widget is resolved from original catalog metadata only when all occurrences share it. Fixture is a single explicitly quoted fixtures path in this step, never inherited from another step. Mode is explicitly stated content/message/campaign mode. View is one concrete implemented/called/opened view identifier, never an inferred human label. This partial object is not the complete per-occurrence execution context.",
+      "oneOf": [{ "type": "object" }, { "type": "null" }, { "$ref": "#/$defs/not-applicable" }],
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "widget": { "type": "string", "minLength": 1 },
+        "fixture": { "type": "string", "minLength": 1 },
+        "mode": { "enum": ["content", "message", "campaign"] },
+        "view": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

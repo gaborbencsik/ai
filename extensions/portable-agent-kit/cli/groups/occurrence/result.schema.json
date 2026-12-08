@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent-kit occurrence result envelope (not extraction schema)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "group",
+    "action",
+    "outcome",
+    "diagnostics",
+    "provenance",
+    "data"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0.0"
+    },
+    "group": {
+      "const": "occurrence"
+    },
+    "action": {
+      "enum": [
+        "resolve",
+        "list",
+        "compare"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "success",
+        "mismatch",
+        "unavailable",
+        "denied"
+      ]
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "data": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

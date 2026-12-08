@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
+import { validatorDependencies } from '../../cli/common/validation.mjs';
+const host = process.env.AGENTKIT_PI_HOST;
+if (!host || !path.isAbsolute(host)) throw new Error('Explicit installed host required');
+const require = createRequire(path.join(host, 'package.json')); const yaml = require('yaml');
+const kit = fileURLToPath(new URL('../../', import.meta.url));
+const text = fs.readFileSync(path.join(kit, 'pi/examples/readonly-agent.md'), 'utf8'); assert.ok(text.startsWith('---\n'));
+const document = yaml.parseDocument(text.split('---\n', 3)[1], { uniqueKeys: true }); assert.deepEqual(document.errors, []);
+const frontmatter = document.toJS(); const schema = JSON.parse(fs.readFileSync(path.join(kit, 'pi/examples/readonly-agent.schema.json'), 'utf8'));
+const { Ajv2020 } = validatorDependencies(); const validate = new Ajv2020({ strict: true }).compile(schema); assert.equal(validate(frontmatter), true, JSON.stringify(validate.errors));
+fs.writeFileSync('/private/tmp/readonly-pi-wrapper-audit/agent-example-frontmatter.json', JSON.stringify(frontmatter, null, 2), { mode: 0o600 });
+console.log('PASS installed YAML parser + local Ajv least-privilege example subset; NOT actual Herdsman discovery or deployment');

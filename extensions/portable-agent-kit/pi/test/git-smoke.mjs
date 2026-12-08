@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { sandboxProfile, executables, SANDBOX, WORKER } from '../sandbox.mjs';
+import { prepare } from '../policy.mjs';
+import { codeFixture, json } from '../../cli/groups/evidence/test-fixtures.mjs';
+const root = await fs.mkdtemp('/private/tmp/agentkit-pi-git-');
+const binaries = executables(); const code = await codeFixture(root);
+const left = await json(root, 'left.json', code); const right = await json(root, 'right.json', code);
+const request = await prepare('evidence', { action: 'compare-code', options: { left, right } }, root);
+const profile = sandboxProfile({ ...binaries, roots: request.roots });
+const run = spawnSync(SANDBOX, ['-p', profile, binaries.node, '--no-addons', WORKER, Buffer.from(JSON.stringify({ ...request, git: binaries.git })).toString('base64')], { cwd: root, encoding: 'utf8', timeout: 15000, maxBuffer: 60000 });
+await fs.writeFile('/private/tmp/readonly-pi-wrapper-audit/production-git-worker.json', JSON.stringify({ status: run.status, signal: run.signal, stdout: run.stdout, stderr: run.stderr, error: run.error?.message }, null, 2));
+assert.equal(run.status, 0, 'Valid production-profile Git read rejected; STOP sandbox route, no retry/broadening');
+assert.equal(JSON.parse(run.stdout).data.equal, true);
+console.log('PASS real sandbox fixed Git committed-code read / synthetic owned repo'); console.log(`Evidence fixture: ${root}`);

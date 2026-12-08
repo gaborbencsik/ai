@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { sandboxProfile, SANDBOX, KIT_ROOT, executables } from '../sandbox.mjs';
+const root = await fs.mkdtemp('/private/tmp/agentkit-pi-boundary-');
+const outside = await fs.mkdtemp('/private/tmp/agentkit-pi-outside-');
+await fs.writeFile(path.join(outside, 'owned-sentinel'), 'test-only-no-real-user-content');
+const binaries = executables(); const profile = sandboxProfile({ ...binaries, roots: [root] });
+const run = spawnSync(SANDBOX, ['-p', profile, binaries.node, '--no-addons', KIT_ROOT + '/pi/test/negative-capabilities.mjs', root, path.join(outside, 'owned-sentinel')], { cwd: root, encoding: 'utf8', timeout: 10000, maxBuffer: 8192 });
+await fs.writeFile('/private/tmp/readonly-pi-wrapper-audit/sandbox-negative-capabilities.json', JSON.stringify({ status: run.status, signal: run.signal, stdout: run.stdout, stderr: run.stderr }, null, 2), { mode: 0o600 });
+assert.equal(run.status, 0, 'STOP: valid sandbox capability test failed; do not broaden profile');
+const outcomes = JSON.parse(run.stdout);
+for (const name of ['write', 'outside', 'network']) assert.ok(['EPERM', 'EACCES'].includes(outcomes[name]), `${name} must be denied by actual OS capability boundary`);
+await assert.rejects(fs.stat(path.join(root, 'must-not-exist')), { code: 'ENOENT' });
+console.log('PASS real OS denies persistent write, outside-data-root read and network; fixed null-device exception only');
+await fs.rm(root, { recursive: true }); await fs.rm(outside, { recursive: true });

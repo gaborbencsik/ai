@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Closed example subset of the canonical Herdsman v0.57.0 documented frontmatter. This is not runtime discovery, host deployment or permission validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "enabled", "noBuiltinTools", "noSkills", "noExtensions", "inheritProjectContext", "inheritGlobalContext", "inheritAncestorContext", "tools", "extensions", "agents"],
+  "properties": {
+    "name": {"const": "agentkit-readonly-example"},
+    "description": {"type": "string", "minLength": 1},
+    "enabled": {"const": false},
+    "noBuiltinTools": {"const": true},
+    "noSkills": {"const": true},
+    "noExtensions": {"const": true},
+    "inheritProjectContext": {"const": false},
+    "inheritGlobalContext": {"const": false},
+    "inheritAncestorContext": {"const": false},
+    "tools": {"const": ["agentkit_occurrence", "agentkit_workspace", "agentkit_runtime", "agentkit_evidence", "agentkit_delivery", "agentkit_bookkeeping", "agentkit_metrics"]},
+    "extensions": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"const": "/Users/I525584/Hobby/skills/extensions/portable-agent-kit/index.ts"}},
+    "agents": {"const": []}
+  }
+}

@@ -1,0 +1,2361 @@
+{
+  "version": "1.0.0",
+  "plan": ".ai/plans/agent-cli-tools/plan.json",
+  "planSha256": "0229979ba317c1fc0047c03bc973cfcec9403056d1b0c62b5dc3cb20d6594ff8",
+  "policy": "Coverage is manual assertion traceability, not test execution or approval. full is offline case coverage only; partial retains gaps; gated was not executed. All acceptance and plan statuses remain null.",
+  "runPolicy": "All mutations are disposable synthetic fixtures only. The two existing bounded read-only native capture/saved-session inspection cases are permitted, with no payload output or source mutation. Read-only inspection is not approved authentic fixture selection; no live Git/bookkeeping/cache/session publication.",
+  "counts": {
+    "full": 17,
+    "partial": 63,
+    "gated": 4,
+    "total": 84
+  },
+  "entries": [
+    {
+      "id": "opencli-local-contract",
+      "sequence": 1,
+      "name": "opencli local contract",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "authentic-projection",
+      "expectedExit": 0,
+      "basis": "Pinned unchanged schema, actual Node executable, 7/23 command options/arity and exit contracts are exercised.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "actual Node executable exports",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "occurrence-resolve-success",
+      "sequence": 2,
+      "name": "occurrence resolve success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "authentic-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #3 occurrence: hostile Git overrides/replacement objects cannot change pinned committed proof; missing promisor blob leaves object inventory and FETCH_HEAD unchanged. Second-review residual #2: occurrence and all bookkeeping cache callers return verified persistence DTOs inside the callback; failed release retains cache-only facts with exit 2. Incomplete callbacks never certify persistence, nested cache completion does not establish document completion, primary plus secondary diagnostics survive, and native CLI children exercise redacted/bounded receipts without retries.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/occurrence/actions.test.mjs",
+          "selector": "occurrence-resolve-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/review-regressions.test.mjs",
+          "selector": "occurrence-resolve-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/review-regressions.test.mjs",
+          "selector": "review-3",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-2",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "occurrence-list-success",
+      "sequence": 3,
+      "name": "occurrence list success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/occurrence/actions.test.mjs",
+          "selector": "occurrence-list-success",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "occurrence-compare-success",
+      "sequence": 4,
+      "name": "occurrence compare success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/occurrence/actions.test.mjs",
+          "selector": "occurrence-compare-success",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "occurrence-compare-equal",
+      "sequence": 5,
+      "name": "occurrence compare equal",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "authentic-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/occurrence/actions.test.mjs",
+          "selector": "occurrence-compare-equal",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "workspace-create-success",
+      "sequence": 6,
+      "name": "workspace create success",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Synthetic committed allowlist/manifest copy with unrelated preservation and trusted CLI children.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/workspace/test/workspace.test.mjs",
+          "selector": "workspace-create-success",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "workspace-verify-success",
+      "sequence": 7,
+      "name": "workspace verify success",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Synthetic exact workspace verification plus default read-only CLI and JSON/text children.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/workspace/test/workspace.test.mjs",
+          "selector": "workspace-verify-success",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "workspace-diff-success",
+      "sequence": 8,
+      "name": "workspace diff success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/workspace/test/workspace.test.mjs",
+          "selector": "workspace-diff-success",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "workspace-diff-equal",
+      "sequence": 9,
+      "name": "workspace diff equal",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Same workspace facts with timestamp-only changes produce zero differences and exit 0.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/workspace/test/workspace.test.mjs",
+          "selector": "workspace-diff-equal",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "runtime-check-success",
+      "sequence": 10,
+      "name": "runtime check success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "authentic-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "runtime-check-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "native read-only pinned source inspection",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "runtime-locate-success",
+      "sequence": 11,
+      "name": "runtime locate success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "authentic-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "runtime-locate-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "native read-only pinned source inspection",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "runtime-attest-success",
+      "sequence": 12,
+      "name": "runtime attest success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "authentic-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Second-review residual #1: provider-branded errors, cloned/substituted DTOs and old/foreign invocation replays cannot fabricate receipts. Only a successfully completed local callback and exact immutable result identity bound to the current invocation establishes genuine cleanup facts; primary diagnostics and no-retry behavior remain intact.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "runtime-attest-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/cleanup-provenance.test.mjs",
+          "selector": "second review #1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "native read-only pinned source inspection",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "evidence-pack-success",
+      "sequence": 13,
+      "name": "evidence pack success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Second-review residual #1: provider-branded errors, cloned/substituted DTOs and old/foreign invocation replays cannot fabricate receipts. Only a successfully completed local callback and exact immutable result identity bound to the current invocation establishes genuine cleanup facts; primary diagnostics and no-retry behavior remain intact.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "evidence-pack-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/cleanup-provenance.test.mjs",
+          "selector": "second review #1",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "evidence-verify-success",
+      "sequence": 14,
+      "name": "evidence verify success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "evidence-verify-success",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "evidence-compare-code-success",
+      "sequence": 15,
+      "name": "evidence compare code success",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Synthetic committed blobs/modes equal despite report/diff text and dirty-target differences. Review #3 evidence: inherited Git environment/global config/replacements and missing promisor transport are isolated; no remote helper or lazy-fetch object write is accepted.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "evidence-compare-code-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "review #3",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "delivery-check-success",
+      "sequence": 16,
+      "name": "delivery check success",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Committed preimages despite dirty target, exact pair and absent sharedindex, no mutation. Review #6: complete bounded ignored-member hashes/lengths/modes detect nested changes with unchanged parent metadata; limits, Git-omitted containers and legacy partial receipts fail closed rather than accepting incomplete preservation.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "delivery-check-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/ignored-preservation.test.mjs",
+          "selector": "ignored",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "delivery-prepare-success",
+      "sequence": 17,
+      "name": "delivery prepare success",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Isolated prepared content/tree and receipt, original HEAD/index/worktree preserved. Review #6: complete bounded ignored-member hashes/lengths/modes detect nested changes with unchanged parent metadata; limits, Git-omitted containers and legacy partial receipts fail closed rather than accepting incomplete preservation.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "delivery-prepare-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/ignored-preservation.test.mjs",
+          "selector": "ignored",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "delivery-commit-success",
+      "sequence": 18,
+      "name": "delivery commit success",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Synthetic actual expected-parent/exact-pair native CAS with raw index/unrelated-state preservation and no remote. Review #2: successful actual CAS/bookkeeping callbacks retain known completed/readback facts on failed release, primary diagnostics survive and release/publication are not retried; independent cache wrapping and JSON/text/bounded output are exercised. Review #6: complete bounded ignored-member hashes/lengths/modes detect nested changes with unchanged parent metadata; limits, Git-omitted containers and legacy partial receipts fail closed rather than accepting incomplete preservation.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "delivery-commit-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/mutation-cleanup.test.mjs",
+          "selector": "failed",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-2",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/mutation-cleanup.test.mjs",
+          "selector": "review #2 shared",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/integration.test.mjs",
+          "selector": "actual delivery and bookkeeping release failures",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/ignored-preservation.test.mjs",
+          "selector": "ignored",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "delivery-verify-success",
+      "sequence": 19,
+      "name": "delivery verify success",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Synthetic committed pair verified independently of dirty target with null/unproven result axes and complete bounded ignored-member preservation. Review #6: complete bounded ignored-member hashes/lengths/modes detect nested changes with unchanged parent metadata; limits, Git-omitted containers and legacy partial receipts fail closed rather than accepting incomplete preservation.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "delivery-verify-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/ignored-preservation.test.mjs",
+          "selector": "ignored",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bookkeeping-propose-success",
+      "sequence": 20,
+      "name": "bookkeeping propose success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Second-review residual #1: provider-branded errors, cloned/substituted DTOs and old/foreign invocation replays cannot fabricate receipts. Only a successfully completed local callback and exact immutable result identity bound to the current invocation establishes genuine cleanup facts; primary diagnostics and no-retry behavior remain intact. Second-review residual #2: occurrence and all bookkeeping cache callers return verified persistence DTOs inside the callback; failed release retains cache-only facts with exit 2. Incomplete callbacks never certify persistence, nested cache completion does not establish document completion, primary plus secondary diagnostics survive, and native CLI children exercise redacted/bounded receipts without retries.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "bookkeeping-propose-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/cleanup-provenance.test.mjs",
+          "selector": "second review #1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-2",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "bookkeeping-validate-success",
+      "sequence": 21,
+      "name": "bookkeeping validate success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #4: independent keyword/schema/constraint identity distinguishes new failures at an existing pointer, including immutable cache hits; private constraint identities are not exposed in the provider DTO. Review #7: oversized regular records remain unchanged explicit misses with fresh source validation; unsafe symlink/hardlink aliases continue to deny. Second-review residual #2: occurrence and all bookkeeping cache callers return verified persistence DTOs inside the callback; failed release retains cache-only facts with exit 2. Incomplete callbacks never certify persistence, nested cache completion does not establish document completion, primary plus secondary diagnostics survive, and native CLI children exercise redacted/bounded receipts without retries.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "bookkeeping-validate-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-4",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/review-regressions.test.mjs",
+          "selector": "review-7",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-7",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "review #7",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-2",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "bookkeeping-apply-success",
+      "sequence": 22,
+      "name": "bookkeeping apply success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #2: successful actual CAS/bookkeeping callbacks retain known completed/readback facts on failed release, primary diagnostics survive and release/publication are not retried; independent cache wrapping and JSON/text/bounded output are exercised. Second-review residual #1: provider-branded errors, cloned/substituted DTOs and old/foreign invocation replays cannot fabricate receipts. Only a successfully completed local callback and exact immutable result identity bound to the current invocation establishes genuine cleanup facts; primary diagnostics and no-retry behavior remain intact. Second-review residual #2: occurrence and all bookkeeping cache callers return verified persistence DTOs inside the callback; failed release retains cache-only facts with exit 2. Incomplete callbacks never certify persistence, nested cache completion does not establish document completion, primary plus secondary diagnostics survive, and native CLI children exercise redacted/bounded receipts without retries.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "bookkeeping-apply-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "bookkeeping-apply-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/mutation-cleanup.test.mjs",
+          "selector": "failed",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-2",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/mutation-cleanup.test.mjs",
+          "selector": "review #2 shared",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/integration.test.mjs",
+          "selector": "actual delivery and bookkeeping release failures",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/cleanup-provenance.test.mjs",
+          "selector": "second review #1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-2",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "bookkeeping-verify-success",
+      "sequence": 23,
+      "name": "bookkeeping verify success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Second-review residual #2: occurrence and all bookkeeping cache callers return verified persistence DTOs inside the callback; failed release retains cache-only facts with exit 2. Incomplete callbacks never certify persistence, nested cache completion does not establish document completion, primary plus secondary diagnostics survive, and native CLI children exercise redacted/bounded receipts without retries.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "bookkeeping-verify-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-2",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "metrics-extract-success",
+      "sequence": 24,
+      "name": "metrics extract success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "authentic-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Second-review residual #1: provider-branded errors, cloned/substituted DTOs and old/foreign invocation replays cannot fabricate receipts. Only a successfully completed local callback and exact immutable result identity bound to the current invocation establishes genuine cleanup facts; primary diagnostics and no-retry behavior remain intact.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "metrics-extract-success",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/cleanup-provenance.test.mjs",
+          "selector": "second review #1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "bounded actual saved-Pi source inspection",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "metrics-extract-optional-usage-unknown",
+      "sequence": 25,
+      "name": "metrics extract optional usage unknown",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Valid synthetic entry without usage returns 0 with null usage/cost and missing count.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "metrics-extract-optional-usage-unknown",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "metrics-summarize-success",
+      "sequence": 26,
+      "name": "metrics summarize success",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Synthetic overlapping intervals union to 15000ms, duplicate identity counted once, costs remain null.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "metrics-summarize-success",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "metrics-compare-success",
+      "sequence": 27,
+      "name": "metrics compare success",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "authentic-projection",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "metrics-compare-success",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "metrics-compare-equal",
+      "sequence": 28,
+      "name": "metrics compare equal",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Synthetic known equality/coverage returns 0 and optional provider cost stays null.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "metrics-compare-equal",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "opencli-schema-tamper",
+      "sequence": 29,
+      "name": "opencli schema tamper",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "pinned schema alteration",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "json-text-parity",
+      "sequence": 30,
+      "name": "json text parity",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "authentic-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "group API preserves",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/workspace.test.mjs",
+          "selector": "real CLI JSON/text parity",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "json-text-parity",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "output-bound-and-secret-redaction",
+      "sequence": 31,
+      "name": "output bound and secret redaction",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "redaction precedes bounded",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "output-bound-and-secret-redaction",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised.",
+        "The 85 MiB delivery stream test succeeds; the plan specifically requests workspace verify exit 1 with its own bounded mismatch fixture."
+      ]
+    },
+    {
+      "id": "usage-and-missing-input",
+      "sequence": 32,
+      "name": "usage and missing input",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "strict usage rejects",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/integration.test.mjs",
+          "selector": "all seven real modules",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/workspace.test.mjs",
+          "selector": "usage-and-missing-input",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "usage-and-missing-input",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "all-mutation-guards",
+      "sequence": 33,
+      "name": "all mutation guards",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #2: successful actual CAS/bookkeeping callbacks retain known completed/readback facts on failed release, primary diagnostics survive and release/publication are not retried; independent cache wrapping and JSON/text/bounded output are exercised. Second-review residual #1: provider-branded errors, cloned/substituted DTOs and old/foreign invocation replays cannot fabricate receipts. Only a successfully completed local callback and exact immutable result identity bound to the current invocation establishes genuine cleanup facts; primary diagnostics and no-retry behavior remain intact. Second-review residual #2: occurrence and all bookkeeping cache callers return verified persistence DTOs inside the callback; failed release retains cache-only facts with exit 2. Incomplete callbacks never certify persistence, nested cache completion does not establish document completion, primary plus secondary diagnostics survive, and native CLI children exercise redacted/bounded receipts without retries.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "mutation forms deny",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/integration.test.mjs",
+          "selector": "all seven real modules",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/workspace.test.mjs",
+          "selector": "all-mutation-guards",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/cache.test.mjs",
+          "selector": "all-mutation-guards",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "all-mutation-guards",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "all-mutation-guards",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/cleanup-provenance.test.mjs",
+          "selector": "all-mutation-guards",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "all-mutation-guards",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "all-mutation-guards",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/mutation-cleanup.test.mjs",
+          "selector": "failed",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-2",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/mutation-cleanup.test.mjs",
+          "selector": "review #2 shared",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/integration.test.mjs",
+          "selector": "actual delivery and bookkeeping release failures",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/cleanup-provenance.test.mjs",
+          "selector": "second review #1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-2",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "stdout-readonly-default",
+      "sequence": 34,
+      "name": "stdout readonly default",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "stdout-readonly-default",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "stdout-readonly-default",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "propose",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "traversal-links-and-root-races",
+      "sequence": 35,
+      "name": "traversal links and root races",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Second-review residual #3: sparse 257 MiB regular workspace/delivery cache records are retained metadata-only oversized misses without content reads/hashing; no SHA-256 is invented. Full source/schema/patch validation still runs, exact dev/ino/size/mode/mtime/ctime changes or read-bound transitions refuse persistence, and unsafe aliases/non-regular paths remain denied. No cap is raised.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "symlinks loops hardlinks",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/workspace.test.mjs",
+          "selector": "traversal-links-and-root-races",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/cache.test.mjs",
+          "selector": "traversal-links-and-root-races",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/extreme-cache.test.mjs",
+          "selector": "traversal-links-and-root-races",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "traversal-links-and-root-races",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "traversal-links-and-root-races",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/extreme-cache.test.mjs",
+          "selector": "257 MiB",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/extreme-cache.test.mjs",
+          "selector": "identity change",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/extreme-cache.test.mjs",
+          "selector": "oversized cache",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "optional-sharedindex-and-dirty-preservation",
+      "sequence": 36,
+      "name": "optional sharedindex and dirty preservation",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Synthetic absent/present split/raw-index preservation plus complete bounded ignored inventory; byte/mode changes to unlisted nested ignored members are detected even with unchanged directory metadata. Bounds, omitted containers and legacy incomplete receipts fail closed. Review #6: complete bounded ignored-member hashes/lengths/modes detect nested changes with unchanged parent metadata; limits, Git-omitted containers and legacy partial receipts fail closed rather than accepting incomplete preservation.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "optional-sharedindex-and-dirty-preservation",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/ignored-preservation.test.mjs",
+          "selector": "ignored",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "no-offset-fuzz-or-reset",
+      "sequence": 37,
+      "name": "no offset fuzz or reset",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "no-offset-fuzz-or-reset",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/patch.test.mjs",
+          "selector": "patch",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "fresh-head-race",
+      "sequence": 38,
+      "name": "fresh head race",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "fresh-head-race",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/cache.test.mjs",
+          "selector": "cache-poison-and-live-guard",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "cache-hit-and-input-invalidation",
+      "sequence": 39,
+      "name": "cache hit and input invalidation",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #7: oversized regular records remain unchanged explicit misses with fresh source validation; unsafe symlink/hardlink aliases continue to deny. Second-review residual #2: occurrence and all bookkeeping cache callers return verified persistence DTOs inside the callback; failed release retains cache-only facts with exit 2. Incomplete callbacks never certify persistence, nested cache completion does not establish document completion, primary plus secondary diagnostics survive, and native CLI children exercise redacted/bounded receipts without retries. Second-review residual #3: sparse 257 MiB regular workspace/delivery cache records are retained metadata-only oversized misses without content reads/hashing; no SHA-256 is invented. Full source/schema/patch validation still runs, exact dev/ino/size/mode/mtime/ctime changes or read-bound transitions refuse persistence, and unsafe aliases/non-regular paths remain denied. No cap is raised.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "immutable cache integrity",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cache.test.mjs",
+          "selector": "cache",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/cache.test.mjs",
+          "selector": "cache",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "cache-hit-and-input-invalidation",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/review-regressions.test.mjs",
+          "selector": "review-7",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-7",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "review #7",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-2",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/extreme-cache.test.mjs",
+          "selector": "257 MiB",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/extreme-cache.test.mjs",
+          "selector": "identity change",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/extreme-cache.test.mjs",
+          "selector": "oversized cache",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "cache-poison-and-live-guard",
+      "sequence": 40,
+      "name": "cache poison and live guard",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #2: successful actual CAS/bookkeeping callbacks retain known completed/readback facts on failed release, primary diagnostics survive and release/publication are not retried; independent cache wrapping and JSON/text/bounded output are exercised. Review #7: oversized regular records remain unchanged explicit misses with fresh source validation; unsafe symlink/hardlink aliases continue to deny. Second-review residual #2: occurrence and all bookkeeping cache callers return verified persistence DTOs inside the callback; failed release retains cache-only facts with exit 2. Incomplete callbacks never certify persistence, nested cache completion does not establish document completion, primary plus secondary diagnostics survive, and native CLI children exercise redacted/bounded receipts without retries. Second-review residual #3: sparse 257 MiB regular workspace/delivery cache records are retained metadata-only oversized misses without content reads/hashing; no SHA-256 is invented. Full source/schema/patch validation still runs, exact dev/ino/size/mode/mtime/ctime changes or read-bound transitions refuse persistence, and unsafe aliases/non-regular paths remain denied. No cap is raised.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "immutable cache integrity",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cache.test.mjs",
+          "selector": "cache",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/cache.test.mjs",
+          "selector": "cache",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "cache-poison-and-live-guard",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/mutation-cleanup.test.mjs",
+          "selector": "failed",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-2",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/mutation-cleanup.test.mjs",
+          "selector": "review #2 shared",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/integration.test.mjs",
+          "selector": "actual delivery and bookkeeping release failures",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/review-regressions.test.mjs",
+          "selector": "review-7",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-7",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "review #7",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-2",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/extreme-cache.test.mjs",
+          "selector": "257 MiB",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/extreme-cache.test.mjs",
+          "selector": "identity change",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/workspace/test/extreme-cache.test.mjs",
+          "selector": "oversized cache",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "first-proxy-restriction",
+      "sequence": 41,
+      "name": "first proxy restriction",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": null,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "first restriction stops",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "first-proxy-restriction",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised.",
+        "Offline boundary only; actual harness receipt/scheduling integration is outside CLI scope."
+      ]
+    },
+    {
+      "id": "nonrestriction-and-out-of-scope",
+      "sequence": 42,
+      "name": "nonrestriction and out of scope",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": null,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "first restriction stops",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "nonrestriction-and-out-of-scope",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised.",
+        "Offline boundary only; actual harness receipt/scheduling integration is outside CLI scope."
+      ]
+    },
+    {
+      "id": "explicit-sensitive-inclusion",
+      "sequence": 43,
+      "name": "explicit sensitive inclusion",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "explicit-sensitive-inclusion",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "opaque-semantic-ref",
+      "sequence": 44,
+      "name": "opaque semantic ref",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "opaque semantic refs",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "opaque-semantic-ref",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "opaque-reference-metadata",
+      "sequence": 45,
+      "name": "opaque reference metadata",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "opaque-reference-metadata",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "weak-versus-rebuild-attestation",
+      "sequence": 46,
+      "name": "weak versus rebuild attestation",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "weak-versus-rebuild-attestation",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised.",
+        "Independent provider is simulated; no authentic build authority is available."
+      ]
+    },
+    {
+      "id": "strong-attestation-proof-unavailable",
+      "sequence": 47,
+      "name": "strong attestation proof unavailable",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "strong-attestation-proof-unavailable",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "qualification-not-complete",
+      "sequence": 48,
+      "name": "qualification not complete",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "qualification-not-complete",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/common.test.mjs",
+          "selector": "common manifest shape",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised.",
+        "Four-group resolve/list/evidence/metrics/bookkeeping combined null/qualification fixture remains incomplete."
+      ]
+    },
+    {
+      "id": "crash-before-and-between-renames",
+      "sequence": 49,
+      "name": "crash before and between renames",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #1: post-native-rename/pre-fsync faults with separate parents; visible candidate descriptor/parent fsync and readback are required before completed recovery, and sync/authority failures refuse completion.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/publication.test.mjs",
+          "selector": "crash-before-and-between-renames",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-1",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "authorized-recovery-readback",
+      "sequence": 50,
+      "name": "authorized recovery readback",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #1: post-native-rename/pre-fsync faults with separate parents; visible candidate descriptor/parent fsync and readback are required before completed recovery, and sync/authority failures refuse completion. Second-review residual #1: provider-branded errors, cloned/substituted DTOs and old/foreign invocation replays cannot fabricate receipts. Only a successfully completed local callback and exact immutable result identity bound to the current invocation establishes genuine cleanup facts; primary diagnostics and no-retry behavior remain intact.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "authorized-recovery-readback",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/cleanup-provenance.test.mjs",
+          "selector": "second review #1",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "recovery-contradictory-journal",
+      "sequence": 51,
+      "name": "recovery contradictory journal",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #1: post-native-rename/pre-fsync faults with separate parents; visible candidate descriptor/parent fsync and readback are required before completed recovery, and sync/authority failures refuse completion.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/publication.test.mjs",
+          "selector": "recovery-contradictory-journal",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-1",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "idempotency-and-supplemental-history",
+      "sequence": 52,
+      "name": "idempotency and supplemental history",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #2: successful actual CAS/bookkeeping callbacks retain known completed/readback facts on failed release, primary diagnostics survive and release/publication are not retried; independent cache wrapping and JSON/text/bounded output are exercised. Second-review residual #1: provider-branded errors, cloned/substituted DTOs and old/foreign invocation replays cannot fabricate receipts. Only a successfully completed local callback and exact immutable result identity bound to the current invocation establishes genuine cleanup facts; primary diagnostics and no-retry behavior remain intact.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "idempotency-and-supplemental-history",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/mutation-cleanup.test.mjs",
+          "selector": "failed",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-2",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/mutation-cleanup.test.mjs",
+          "selector": "review #2 shared",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/integration.test.mjs",
+          "selector": "actual delivery and bookkeeping release failures",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/cleanup-provenance.test.mjs",
+          "selector": "second review #1",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "idempotency-conflicting-operation",
+      "sequence": 53,
+      "name": "idempotency conflicting operation",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "idempotency-conflicting-operation",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "pointer-and-baseline-preservation",
+      "sequence": 54,
+      "name": "pointer and baseline preservation",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #4: independent keyword/schema/constraint identity distinguishes new failures at an existing pointer, including immutable cache hits; private constraint identities are not exposed in the provider DTO.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "pointer-and-baseline-preservation",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-4",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "parallel-and-codemode-accounting",
+      "sequence": 55,
+      "name": "parallel and codemode accounting",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #5: native-shaped copied ancestry is a specific interpretation limitation without proof; trusted hash-bound origin mappings preserve parent/child deduplication and reject wrong child/origin bindings. Authentic ancestry authority remains gated.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "parallel-and-codemode-accounting",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "review #5",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "no-ten-commit-price-or-causal-inference",
+      "sequence": 56,
+      "name": "no ten commit price or causal inference",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "authentic-projection",
+      "expectedExit": 0,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "no-ten-commit-price-or-causal-inference",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Focused components exist; the exact described combined cross-group fixture/assertion set is not fully exercised."
+      ]
+    },
+    {
+      "id": "real-source-projection-isolation",
+      "sequence": 57,
+      "name": "real source projection isolation",
+      "coverage": "gated",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "No owner-approved frozen authentic occurrence/source fixture was constructed. Disposable synthetic isolation exists but does not execute the described authentic case.",
+      "evidence": [],
+      "gaps": [
+        "No owner-approved frozen authentic occurrence/source fixture was constructed. Disposable synthetic isolation exists but does not execute the described authentic case."
+      ]
+    },
+    {
+      "id": "no-extra-artifacts-or-test-code-now",
+      "sequence": 58,
+      "name": "no extra artifacts or test code now",
+      "coverage": "gated",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Historical plan-authoring-only absence-of-tools assertion; implementation is now explicitly authorized. Not reinterpreted as CLI acceptance.",
+      "evidence": [],
+      "gaps": [
+        "Historical plan-authoring-only absence-of-tools assertion; implementation is now explicitly authorized. Not reinterpreted as CLI acceptance."
+      ]
+    },
+    {
+      "id": "canonical-build-repeat-and-check",
+      "sequence": 59,
+      "name": "canonical build repeat and check",
+      "coverage": "gated",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 0,
+      "basis": "Historical plan-bundle two-build/check transaction is not rerun by CLI integration; prior plan evidence is not a new result.",
+      "evidence": [],
+      "gaps": [
+        "Historical plan-bundle two-build/check transaction is not rerun by CLI integration; prior plan evidence is not a new result."
+      ]
+    },
+    {
+      "id": "stale-companion-detection",
+      "sequence": 60,
+      "name": "stale companion detection",
+      "coverage": "gated",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 1,
+      "basis": "No isolated plan-companion/builder fault fixture is executed by this CLI integration.",
+      "evidence": [],
+      "gaps": [
+        "No isolated plan-companion/builder fault fixture is executed by this CLI integration."
+      ]
+    },
+    {
+      "id": "occurrence-resolve-negative",
+      "sequence": 61,
+      "name": "occurrence resolve negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #3 occurrence: hostile Git overrides/replacement objects cannot change pinned committed proof; missing promisor blob leaves object inventory and FETCH_HEAD unchanged.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/occurrence/actions.test.mjs",
+          "selector": "occurrence-resolve-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/review-regressions.test.mjs",
+          "selector": "occurrence-resolve-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/review-regressions.test.mjs",
+          "selector": "review-3",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "occurrence-list-negative",
+      "sequence": 62,
+      "name": "occurrence list negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/occurrence/actions.test.mjs",
+          "selector": "occurrence-list-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "occurrence-compare-negative",
+      "sequence": 63,
+      "name": "occurrence compare negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/occurrence/actions.test.mjs",
+          "selector": "occurrence-compare-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "workspace-create-negative",
+      "sequence": 64,
+      "name": "workspace create negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/workspace/test/workspace.test.mjs",
+          "selector": "workspace-create-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "workspace-verify-negative",
+      "sequence": 65,
+      "name": "workspace verify negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/workspace/test/workspace.test.mjs",
+          "selector": "workspace-verify-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "workspace-diff-negative",
+      "sequence": 66,
+      "name": "workspace diff negative",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 2,
+      "basis": "Unsafe relative member is rejected before filesystem traversal, exit 2.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/workspace/test/workspace.test.mjs",
+          "selector": "workspace-diff-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "runtime-check-negative",
+      "sequence": 67,
+      "name": "runtime check negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "runtime-check-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "runtime-check-stale-hash",
+      "sequence": 68,
+      "name": "runtime check stale hash",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "runtime-check-stale-hash",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "runtime-locate-negative",
+      "sequence": 69,
+      "name": "runtime locate negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "runtime-locate-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "runtime-attest-negative",
+      "sequence": 70,
+      "name": "runtime attest negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/runtime/runtime.test.mjs",
+          "selector": "runtime-attest-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "evidence-pack-negative",
+      "sequence": 71,
+      "name": "evidence pack negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #3 evidence: inherited Git environment/global config/replacements and missing promisor transport are isolated; no remote helper or lazy-fetch object write is accepted.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "evidence-pack-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "review #3",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "evidence-verify-negative",
+      "sequence": 72,
+      "name": "evidence verify negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "evidence-verify-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "evidence-compare-code-negative",
+      "sequence": 73,
+      "name": "evidence compare code negative",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 1,
+      "basis": "Synthetic committed byte/mode differences return 1; prose cannot establish equality. Review #3 evidence: inherited Git environment/global config/replacements and missing promisor transport are isolated; no remote helper or lazy-fetch object write is accepted.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "evidence-compare-code-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/evidence.test.mjs",
+          "selector": "review #3",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "delivery-check-negative",
+      "sequence": 74,
+      "name": "delivery check negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #6: complete bounded ignored-member hashes/lengths/modes detect nested changes with unchanged parent metadata; limits, Git-omitted containers and legacy partial receipts fail closed rather than accepting incomplete preservation.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "delivery-check-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/ignored-preservation.test.mjs",
+          "selector": "ignored",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "delivery-prepare-negative",
+      "sequence": 75,
+      "name": "delivery prepare negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #6: complete bounded ignored-member hashes/lengths/modes detect nested changes with unchanged parent metadata; limits, Git-omitted containers and legacy partial receipts fail closed rather than accepting incomplete preservation.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "delivery-prepare-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/ignored-preservation.test.mjs",
+          "selector": "ignored",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "delivery-commit-negative",
+      "sequence": 76,
+      "name": "delivery commit negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #2: successful actual CAS/bookkeeping callbacks retain known completed/readback facts on failed release, primary diagnostics survive and release/publication are not retried; independent cache wrapping and JSON/text/bounded output are exercised.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "delivery-commit-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/mutation-cleanup.test.mjs",
+          "selector": "failed",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-2",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/mutation-cleanup.test.mjs",
+          "selector": "review #2 shared",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/integration.test.mjs",
+          "selector": "actual delivery and bookkeeping release failures",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "delivery-verify-negative",
+      "sequence": 77,
+      "name": "delivery verify negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #6: complete bounded ignored-member hashes/lengths/modes detect nested changes with unchanged parent metadata; limits, Git-omitted containers and legacy partial receipts fail closed rather than accepting incomplete preservation.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/delivery/test/delivery.test.mjs",
+          "selector": "delivery-verify-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/ignored-preservation.test.mjs",
+          "selector": "ignored",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "bookkeeping-propose-negative",
+      "sequence": 78,
+      "name": "bookkeeping propose negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "bookkeeping-propose-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "bookkeeping-validate-negative",
+      "sequence": 79,
+      "name": "bookkeeping validate negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #4: independent keyword/schema/constraint identity distinguishes new failures at an existing pointer, including immutable cache hits; private constraint identities are not exposed in the provider DTO.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "bookkeeping-validate-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-4",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "bookkeeping-apply-negative",
+      "sequence": 80,
+      "name": "bookkeeping apply negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #1: post-native-rename/pre-fsync faults with separate parents; visible candidate descriptor/parent fsync and readback are required before completed recovery, and sync/authority failures refuse completion. Review #2: successful actual CAS/bookkeeping callbacks retain known completed/readback facts on failed release, primary diagnostics survive and release/publication are not retried; independent cache wrapping and JSON/text/bounded output are exercised. Second-review residual #1: provider-branded errors, cloned/substituted DTOs and old/foreign invocation replays cannot fabricate receipts. Only a successfully completed local callback and exact immutable result identity bound to the current invocation establishes genuine cleanup facts; primary diagnostics and no-retry behavior remain intact.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "bookkeeping-apply-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "bookkeeping-apply-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/delivery/test/mutation-cleanup.test.mjs",
+          "selector": "failed",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/bookkeeping/review-regressions.test.mjs",
+          "selector": "review-2",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/mutation-cleanup.test.mjs",
+          "selector": "review #2 shared",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/test/integration.test.mjs",
+          "selector": "actual delivery and bookkeeping release failures",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/occurrence/cleanup-provenance.test.mjs",
+          "selector": "review-2-residual-1",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/evidence/cleanup-provenance.test.mjs",
+          "selector": "second review #1",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "bookkeeping-verify-negative",
+      "sequence": 81,
+      "name": "bookkeeping verify negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 1,
+      "basis": "Focused executable counterparts, not complete approved-case qualification.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/bookkeeping/actions.test.mjs",
+          "selector": "bookkeeping-verify-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "metrics-extract-negative",
+      "sequence": 82,
+      "name": "metrics extract negative",
+      "coverage": "partial",
+      "acceptance": null,
+      "fixtureKind": "mixed-projection",
+      "expectedExit": 2,
+      "basis": "Focused executable counterparts, not complete approved-case qualification. Review #5: native-shaped copied ancestry is a specific interpretation limitation without proof; trusted hash-bound origin mappings preserve parent/child deduplication and reject wrong child/origin bindings. Authentic ancestry authority remains gated.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "metrics-extract-negative",
+          "kind": "test-name-component"
+        },
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "review #5",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": [
+        "Executed counterparts are synthetic; the exact approved hash-pinned authentic/mixed frozen projection and snapshot-selection gate were not qualified.",
+        "Named action counterparts exist; this matrix does not assert every described negative variant/preservation assertion was run as the exact approved fixture."
+      ]
+    },
+    {
+      "id": "metrics-summarize-negative",
+      "sequence": 83,
+      "name": "metrics summarize negative",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 1,
+      "basis": "Conflicting synthetic stable event identity returns 1 without trusted aggregate.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "metrics-summarize-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "metrics-compare-negative",
+      "sequence": 84,
+      "name": "metrics compare negative",
+      "coverage": "full",
+      "acceptance": null,
+      "fixtureKind": "synthetic",
+      "expectedExit": 1,
+      "basis": "Supported-format incompatible required definitions return 1 with no invented deltas.",
+      "evidence": [
+        {
+          "path": ".ai/tools/groups/metrics/metrics.test.mjs",
+          "selector": "metrics-compare-negative",
+          "kind": "test-name-component"
+        }
+      ],
+      "gaps": []
+    }
+  ]
+}

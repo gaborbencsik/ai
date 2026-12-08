@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+import { realpath } from 'node:fs/promises';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+// Resolve the trusted code entry only. User data still rejects all symlinks.
+const implementation = pathToFileURL(await realpath(fileURLToPath(import.meta.url)));
+const { runCLI } = await import(new URL('./common/cli.mjs', implementation).href);
+process.exitCode = await runCLI(process.argv.slice(2));

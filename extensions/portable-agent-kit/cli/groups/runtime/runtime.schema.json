@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local runtime adapter projection, not an authoritative Product schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["adapter", "nodeMajor", "capturedNode", "base", "specforge", "directories", "modules", "coverage", "reuse", "references", "requestedProof", "buildReceipt"],
+  "properties": {
+    "adapter": {"const": "local-runtime-v1"},
+    "nodeMajor": {"const": 24}, "capturedNode": {"type": "string", "pattern": "^v24\\.[0-9]+\\.[0-9]+$"},
+    "base": {"type": "string", "pattern": "^[a-f0-9]{40}$"}, "specforge": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "directories": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "modules": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "coverage": {"const": "partial"}, "reuse": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["package", "pinnedSourceEqualsCurrent", "sourceDiffBytes"], "properties": {"package": {"type": "string"}, "pinnedSourceEqualsCurrent": {"type": "boolean"}, "sourceDiffBytes": {"type": "integer", "minimum": 0}}}},
+    "references": {"type": "array", "items": {"type": "string"}},
+    "requestedProof": {"enum": ["hash", "reproducible-build"]}, "buildReceipt": {"type": ["object", "null"]}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Explicit evidence inclusion projection",
+  "type": "object", "additionalProperties": false,
+  "required": ["adapter", "inclusion", "references", "requestedProof", "limitations", "runtimeHashes"],
+  "properties": {
+    "adapter": {"const": "explicit-evidence-v1"},
+    "inclusion": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "ignored", "includeIgnored", "sensitive", "includeSensitive"], "properties": {"path": {"type": "string", "minLength": 1}, "ignored": {"type": "boolean"}, "includeIgnored": {"type": "boolean"}, "sensitive": {"type": "boolean"}, "includeSensitive": {"type": "boolean"}}}},
+    "references": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["reference", "resolution"], "properties": {"reference": {"type": "string", "pattern": "^result:[^\\s]+$"}, "resolution": {"const": "unresolved"}}}},
+    "requestedProof": {"enum": ["metadata", "dereferenced"]}, "limitations": {"type": "array", "items": {"type": "string"}},
+    "runtimeHashes": {"type": "array", "items": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+  }
+}

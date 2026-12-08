@@ -1,0 +1,28 @@
+{
+  "name": "portable-agent-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portable bounded agent-kit CLI and inactive closed read-only Pi tools",
+  "pi": {
+    "extensions": ["./index.ts"],
+    "skills": ["../../.agents/skills/portable-agent-kit"]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "type": "module",
+  "bin": {
+    "agent-kit": "cli/agent-kit"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  },
+  "scripts": {
+    "test": "node --test cli/test/*.test.mjs cli/groups/*/*.test.mjs cli/groups/*/test/*.test.mjs"
+  }
+}
